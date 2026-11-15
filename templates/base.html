@@ -29,10 +29,6 @@
             --accent-color: #e90b0f;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         :root {
             --nav-height: 94px;
         }
@@ -87,18 +83,18 @@
         /* Botones de Navegación del Footer */
         .footer-nav-btn {
             color: #ffffff;
-            font-size: 0.84rem;
+            font-size: 0.74rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             text-decoration: none;
-            padding: 6px 16px;
-            border-radius: 20px;
+            padding: 4px 12px;
+            border-radius: 16px;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(114, 197, 214, 0.3);
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             transition: all 0.25s ease;
         }
 
@@ -325,10 +321,12 @@
             }
         }
 
-        /* Hero Banner Portada Full-Width (de extremo a extremo de pantalla, unida sin márgenes) */
+        /* Hero Banner Portada Full-Width y Pantalla Completa */
         .hero-portada-fullwidth {
             position: relative;
             width: 100%;
+            min-height: calc(100vh - var(--nav-height));
+            min-height: calc(100dvh - var(--nav-height));
             background: #01072c url("{% static 'img/portada.webp' %}") center center / cover no-repeat;
             margin-top: 0 !important;
             margin-bottom: 0 !important;
@@ -336,17 +334,26 @@
             border-radius: 0 !important;
             box-shadow: none !important;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
         .hero-portada-fullwidth .hero-portada-overlay {
             background: linear-gradient(90deg, rgba(1, 7, 44, 0.95) 0%, rgba(1, 7, 44, 0.88) 42%, rgba(1, 7, 44, 0.5) 75%, rgba(1, 7, 44, 0.22) 100%);
-            min-height: 420px;
+            min-height: calc(100vh - var(--nav-height));
+            min-height: calc(100dvh - var(--nav-height));
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
         }
 
         @media (max-width: 991px) {
             .hero-portada-fullwidth .hero-portada-overlay {
                 background: linear-gradient(180deg, rgba(1, 7, 44, 0.95) 0%, rgba(1, 7, 44, 0.84) 100%);
-                min-height: 320px;
+                min-height: calc(100vh - var(--nav-height));
+                min-height: calc(100dvh - var(--nav-height));
             }
         }
 
@@ -501,8 +508,8 @@
 
         /* Logo Redondo del Footer */
         .footer-round-logo {
-            height: 110px;
-            width: 110px;
+            height: 145px;
+            width: 145px;
             object-fit: contain;
             border-radius: 50%;
             border: 2px solid rgba(114, 197, 214, 0.45);
@@ -534,7 +541,7 @@
 
         .footer-map-container {
             width: 100%;
-            max-width: 320px;
+            max-width: 370px;
             border-radius: 8px;
             overflow: hidden;
             border: 1px solid rgba(114, 197, 214, 0.3);
@@ -560,13 +567,13 @@
         .footer-wa-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 5px 14px;
-            border-radius: 20px;
+            gap: 5px;
+            padding: 3px 11px;
+            border-radius: 16px;
             background-color: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(114, 197, 214, 0.3);
             color: #ffffff;
-            font-size: 0.85rem;
+            font-size: 0.74rem;
             font-weight: 600;
             text-decoration: none;
             transition: all 0.25s ease;
@@ -860,8 +867,8 @@
                 <!-- Derecha: Teléfonos de los vendedores y accesos -->
                 <div class="d-flex flex-column flex-lg-row align-items-lg-center my-2 my-lg-0">
                     <div class="d-flex flex-wrap align-items-center gap-1 me-lg-2">
-                        <span class="small fw-semibold d-none d-xl-inline text-nowrap me-1" style="color: #72c5d6;">
-                            <i class="bi bi-headset me-1" style="color: #e90b0f;"></i> Ventas & Asesoramiento:
+                        <span class="small fw-semibold d-none d-lg-inline text-nowrap me-1" style="color: #72c5d6;">
+                            <i class="bi bi-headset me-1" style="color: #e90b0f;"></i> Contacto:
                         </span>
                         
                         <a href="https://wa.me/5492302518898?text=Hola%20Pablo,%20quisiera%20consultar%20sobre%20los%20veh%C3%ADculos%20en%20stock" target="_blank" class="phone-contact-item" title="Contactar a Pablo por WhatsApp (+54 9 2302 51-8898)">
@@ -893,82 +900,92 @@
     <footer id="contacto" class="pt-3 pb-3">
         <div class="container text-center text-md-start">
             <div class="row gy-4 align-items-center">
-                <!-- Columna 1: Logo Redondo y Reseña centrados entre sí -->
-                <div class="col-lg-4 col-md-6 text-center d-flex flex-column align-items-center">
-                    <div class="mb-2">
+                <!-- Columna 1: Logo Redondo centrado -->
+                <div class="col-lg-4 col-md-6 text-center d-flex flex-column align-items-center justify-content-center">
+                    <div>
                         <img src="{% static 'img/logo_redondo.png' %}" alt="Logo Automóviles Santillán" class="footer-round-logo">
-                    </div>
-                    <p class="small mb-2 text-center" style="color: #b8bccd; max-width: 310px;">Venta de vehículos seleccionados, utilitarios y pick ups. Confiabilidad y trayectoria garantizada.</p>
-                    
-                    <!-- Seguinos en redes sociales -->
-                    <div class="d-flex align-items-center justify-content-center gap-2 mt-1">
-                        <span class="small fw-semibold text-white me-1" style="font-size: 0.85rem;">Seguinos:</span>
-                        <a href="https://www.facebook.com/automoviles_santillan" target="_blank" rel="noopener noreferrer" class="footer-social-icon facebook" title="Seguinos en Facebook">
-                            <i class="bi bi-facebook" style="color: #72c5d6;"></i>
-                        </a>
-                        <a href="https://www.instagram.com/automovilessantillan/" target="_blank" rel="noopener noreferrer" class="footer-social-icon instagram" title="Seguinos en Instagram (@automovilessantillan)">
-                            <i class="bi bi-instagram" style="color: #e90b0f;"></i>
-                        </a>
                     </div>
                 </div>
 
-                <!-- Columna 2: Botones de Inicio, Catálogo y WhatsApp de Pablo y Nacho -->
-                <div class="col-lg-4 col-md-6 text-center my-2 my-md-0">
-                    <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
-                        <a href="{% url 'catalogo:lista_vehiculos' %}" class="footer-nav-btn">
-                            <i class="bi bi-house-door-fill" style="color: #72c5d6;"></i> Inicio
-                        </a>
-                        <a href="{% url 'catalogo:lista_vehiculos' %}#catalogo" class="footer-nav-btn">
-                            <i class="bi bi-car-front-fill" style="color: #72c5d6;"></i> Catálogo
-                        </a>
-                    </div>
+                <!-- Columna 2: Botones de Inicio, Catálogo, WhatsApp y Redes Sociales (diseño compacto, alineados al margen izquierdo) -->
+                <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center my-2 my-md-0">
+                    <div class="d-flex flex-column align-items-start gap-2" style="width: fit-content; max-width: 100%;">
+                        <!-- 1. Navegación: Inicio y Catálogo -->
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <a href="{% url 'catalogo:lista_vehiculos' %}" class="footer-nav-btn">
+                                <i class="bi bi-house-door-fill" style="color: #72c5d6;"></i> Inicio
+                            </a>
+                            <a href="{% url 'catalogo:lista_vehiculos' %}#catalogo" class="footer-nav-btn">
+                                <i class="bi bi-car-front-fill" style="color: #72c5d6;"></i> Catálogo
+                            </a>
+                        </div>
 
-                    <!-- Botones de WhatsApp: Pablo y Nacho con sus logos y sin teléfonos -->
-                    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
-                        <a href="https://wa.me/5492302518898?text=Hola%20Pablo,%20quisiera%20consultar%20sobre%20los%20veh%C3%ADculos%20en%20stock" target="_blank" class="footer-wa-btn" title="Contactar a Pablo por WhatsApp (+54 9 2302 51-8898)">
-                            <i class="bi bi-whatsapp" style="color: #25d366;"></i>
-                            <span>Pablo</span>
-                        </a>
-                        <a href="https://wa.me/5492302305833?text=Hola%20Nacho,%20quisiera%20asesoramiento%20por%20un%20auto" target="_blank" class="footer-wa-btn" title="Contactar a Nacho por WhatsApp (+54 9 2302 30-5833)">
-                            <i class="bi bi-whatsapp" style="color: #25d366;"></i>
-                            <span>Nacho</span>
-                        </a>
+                        <!-- 2. Botones de WhatsApp: Pablo y Nacho -->
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <a href="https://wa.me/5492302518898?text=Hola%20Pablo,%20quisiera%20consultar%20sobre%20los%20veh%C3%ADculos%20en%20stock" target="_blank" class="footer-wa-btn" title="Contactar a Pablo por WhatsApp (+54 9 2302 51-8898)">
+                                <i class="bi bi-whatsapp" style="color: #25d366;"></i>
+                                <span>Pablo</span>
+                            </a>
+                            <a href="https://wa.me/5492302305833?text=Hola%20Nacho,%20quisiera%20asesoramiento%20por%20un%20auto" target="_blank" class="footer-wa-btn" title="Contactar a Nacho por WhatsApp (+54 9 2302 30-5833)">
+                                <i class="bi bi-whatsapp" style="color: #25d366;"></i>
+                                <span>Nacho</span>
+                            </a>
+                        </div>
+
+                        <!-- 3. Seguinos en nuestras redes: íconos directos de Facebook e Instagram -->
+                        <div class="d-inline-flex align-items-center gap-2">
+                            <span class="fw-semibold text-uppercase" style="color: #b8bccd; font-size: 0.72rem; letter-spacing: 0.5px;">Seguinos en nuestras redes:</span>
+                            <a href="https://www.facebook.com/autossantillan/" target="_blank" rel="noopener noreferrer" class="social-icon-raw text-decoration-none d-inline-flex align-items-center px-1" title="Seguinos en Facebook (@autossantillan)" style="color: #1877f2; font-size: 1.15rem;">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="https://www.instagram.com/automovilessantillan/" target="_blank" rel="noopener noreferrer" class="social-icon-raw text-decoration-none d-inline-flex align-items-center px-1" title="Seguinos en Instagram (@automovilessantillan)" style="color: #e1306c; font-size: 1.15rem;">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Columna 3: Datos de Contacto y Ubicación con Google Maps -->
                 <div class="col-lg-4 col-md-12 text-center text-lg-end">
-                    <!-- 1. Mapa interactivo de Google Maps embebido (por encima de la dirección) -->
-                    <div class="footer-map-container mb-2">
-                        <iframe 
-                            src="https://maps.google.com/maps?q=Bartolom%C3%A9+Mitre+86,+Quem%C3%BA+Quem%C3%BA,+La+Pampa,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed" 
-                            width="100%" 
-                            height="120" 
-                            style="border:0; display:block;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade"
-                            title="Mapa de ubicación Automóviles Santillán - Quemú Quemú, La Pampa">
-                        </iframe>
-                    </div>
+                    <div class="d-inline-block text-center text-lg-end" style="max-width: 370px; width: 100%;">
+                        <!-- 1. Mapa interactivo de Google Maps embebido (por encima de la dirección) -->
+                        <div class="footer-map-container mb-2">
+                            <iframe 
+                                src="https://maps.google.com/maps?q=Bartolom%C3%A9+Mitre+86,+Quem%C3%BA+Quem%C3%BA,+La+Pampa,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                                width="100%" 
+                                height="100" 
+                                style="border:0; display:block;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="Mapa de ubicación Automóviles Santillán - Quemú Quemú, La Pampa">
+                            </iframe>
+                        </div>
 
-                    <!-- 2. Dirección con enlace directo a la ficha oficial de Google Maps -->
-                    <div class="mb-2">
-                        <a href="https://www.google.com/search?sca_esv=3002bd02f6ae7c03&sxsrf=AKL5yDhJKg7M1dYHChiBFBo-Oy00KKCxFg:1794060666437&q=autom%C3%B2viles+santill%C3%A0n+direcci%C3%B3n&ludocid=511509971679966133&sa=X&sqi=2&ved=2ahUKEwjgyunlhPaXAxXur5UCHb5IHy0Q6BN6BAg9EAI" 
-                           target="_blank" 
-                           rel="noopener noreferrer" 
-                           class="footer-map-link text-decoration-none" 
-                           title="Ver Automóviles Santillán en Google Maps">
-                            <i class="bi bi-geo-alt-fill text-danger fs-6"></i>
-                            <span class="small fw-semibold text-white">Bartolomé Mitre 86, L6333 Quemú Quemú, La Pampa</span>
-                            <span class="badge rounded-pill text-white ms-1" style="background: #e90b0f; font-size: 0.68rem; padding: 3px 7px;">
-                                <i class="bi bi-box-arrow-up-right me-1"></i>Google Maps
-                            </span>
-                        </a>
+                        <!-- 2. Dirección con enlace directo a la ficha oficial de Google Maps -->
+                        <div>
+                            <a href="https://www.google.com/search?sca_esv=3002bd02f6ae7c03&sxsrf=AKL5yDhJKg7M1dYHChiBFBo-Oy00KKCxFg:1794060666437&q=autom%C3%B2viles+santill%C3%A0n+direcci%C3%B3n&ludocid=511509971679966133&sa=X&sqi=2&ved=2ahUKEwjgyunlhPaXAxXur5UCHb5IHy0Q6BN6BAg9EAI" 
+                               target="_blank" 
+                               rel="noopener noreferrer" 
+                               class="footer-map-link text-decoration-none d-inline-flex align-items-center justify-content-center justify-content-lg-end w-100" 
+                               style="font-size: 0.75rem;"
+                               title="Ver Automóviles Santillán en Google Maps">
+                                <i class="bi bi-geo-alt-fill text-danger" style="font-size: 0.8rem;"></i>
+                                <span class="fw-semibold text-white">Bartolomé Mitre 86, Quemú Quemú</span>
+                                <span class="badge rounded-pill text-white ms-1" style="background: #e90b0f; font-size: 0.62rem; padding: 2px 6px;">
+                                    <i class="bi bi-box-arrow-up-right me-1"></i>Maps
+                                </span>
+                            </a>
+                        </div>
                     </div>
-
-                    <p class="small mb-0 text-white-50">© {% now "Y" %} Todos los derechos reservados.</p>
                 </div>
+            </div>
+
+            <!-- Línea divisoria y sección inferior de derechos y créditos -->
+            <hr class="my-3" style="border: none; border-top: 1px solid rgba(114, 197, 214, 0.2); opacity: 1;">
+            
+            <div class="text-center pt-1" style="font-size: 0.75rem; color: #b8bccd;">
+                <span>Automóviles Santillán © {% now "Y" %} Todos los derechos reservados. Hecho por <a href="https://gdemar.com.ar/" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-none fw-bold" style="letter-spacing: 0.5px; transition: color 0.2s ease;" onmouseover="this.style.color='#72c5d6'" onmouseout="this.style.color='#ffffff'">Gdemar</a>.</span>
             </div>
         </div>
     </footer>

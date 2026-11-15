@@ -3,9 +3,11 @@ from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import user_passes_test
 from django.db.models import Prefetch, Q
-from .models import Vehiculo, VehiculoImagen
+from django.http import JsonResponse
+from .models import Vehiculo, VehiculoImagen, EntregaInstagram
 from .forms import VehiculoForm, PanelLoginForm
 from .utils import convertir_imagen_a_webp
+from .utils_instagram import extraer_datos_post_instagram, extraer_shortcode_instagram
 
 
 # ==========================================
@@ -51,8 +53,12 @@ def lista_vehiculos(request):
     total_destacados = Vehiculo.objects.filter(disponible=True, destacado=True).count()
     total_resultados = vehiculos.count()
 
+    # Entregas de Instagram activas para la sección 'Confiaron en nosotros' (máximo 9 más recientes)
+    entregas = EntregaInstagram.objects.filter(activo=True).order_by('-creado_el')[:9]
+
     context = {
         'vehiculos': vehiculos,
+        'entregas': entregas,
         'categorias': categorias,
         'categoria_seleccionada': categoria_seleccionada,
         'es_destacados': es_destacados,
@@ -159,8 +165,14 @@ def panel_dashboard(request):
     total_destacados = Vehiculo.objects.filter(destacado=True).count()
     total_pausados = total_total - total_disponibles
 
+    # Entregas de Instagram cargadas
+    entregas = EntregaInstagram.objects.all().order_by('orden', '-creado_el')
+    total_entregas = entregas.count()
+
     context = {
         'vehiculos': vehiculos,
+        'entregas': entregas,
+        'total_entregas': total_entregas,
         'total_total': total_total,
         'total_disponibles': total_disponibles,
         'total_destacados': total_destacados,
@@ -316,3 +328,103 @@ def panel_vehiculo_toggle_destacado(request, pk):
     estado = "marcado como DESTACADO ⭐" if vehiculo.destacado else "removido de destacados"
     messages.info(request, f"{vehiculo.marca} {vehiculo.modelo} ahora está {estado}.")
     return redirect('catalogo:panel_dashboard')
+
+
+# ==========================================
+# GESTIÓN DE POSTEOS DE INSTAGRAM (ENTREGAS)
+# ==========================================
+
+@user_passes_test(es_administrador, login_url='catalogo:panel_login')
+def panel_instagram_agregar(request):
+    """
+    Extrae automáticamente datos de una publicación de Instagram y crea la entrega.
+    Soporta peticiones AJAX (modal) y peticiones POST estándar.
+    """
+    if request.method != 'POST':
+        return redirect('catalogo:panel_dashboard')
+
+    url_post = request.POST.get('url_post', '').strip()
+    is_ajax = request.headers.get('x-requested-with') == 'XMLHttpRequest' or request.content_type == 'application/json'
+
+    if not url_post:
+        msg = "Por favor, ingresá el link del posteo de Instagram."
+        if is_ajax:
+            return JsonResponse({'success': False, 'error': msg}, status=400)
+        messages.error(request, msg)
+        return redirect('catalogo:panel_dashboard')
+
+    shortcode = extraer_shortcode_instagram(url_post)
+    if not shortcode:
+        msg = "El enlace no parece ser un posteo válido de Instagram (debe contener /p/ o /reel/)."
+        if is_ajax:
+            return JsonResponse({'success': False, 'error': msg}, status=400)
+        messages.error(request, msg)
+        return redirect('catalogo:panel_dashboard')
+
+    # Verificar si ya existe antes de hacer scraping
+    if EntregaInstagram.objects.filter(shortcode=shortcode).exists():
+        msg = f"El posteo con código {shortcode} ya está publicado en 'Confiaron en nosotros'."
+        if is_ajax:
+            return JsonResponse({'success': False, 'error': msg}, status=400)
+        messages.warning(request, msg)
+        return redirect('catalogo:panel_dashboard')
+
+    try:
+        datos = extraer_datos_post_instagram(url_post)
+
+        entrega = EntregaInstagram(
+            shortcode=shortcode,
+            url_post=datos['url_post'],
+            caption=datos['caption'],
+            hashtags=datos['hashtags'],
+            fecha_texto=datos['fecha_texto'],
+            activo=True,
+            orden=0  # Aparece primero
+        )
+        entrega.imagen.save(datos['imagen_file'].name, datos['imagen_file'], save=True)
+
+        # Mantener un máximo estricto de 9 entregas en la base de datos y en disco
+        # Conserva las 9 más recientes y borra las más antiguas que superen el límite
+        todas = list(EntregaInstagram.objects.order_by('-creado_el'))
+        if len(todas) > 9:
+            for sobrante in todas[9:]:
+                if sobrante.imagen:
+                    sobrante.imagen.delete(save=False)
+                sobrante.delete()
+
+        success_msg = "¡Posteo de entrega publicado con éxito en 'Confiaron en nosotros'!"
+        if is_ajax:
+            return JsonResponse({'success': True, 'message': success_msg, 'shortcode': shortcode})
+        messages.success(request, success_msg)
+        return redirect('catalogo:panel_dashboard')
+
+    except Exception as e:
+        error_msg = f"No se pudo extraer el posteo: {str(e)}"
+        if is_ajax:
+            return JsonResponse({'success': False, 'error': error_msg}, status=400)
+        messages.error(request, error_msg)
+        return redirect('catalogo:panel_dashboard')
+
+
+@user_passes_test(es_administrador, login_url='catalogo:panel_login')
+def panel_instagram_toggle(request, pk):
+    """Alterna la visibilidad de un posteo de Instagram en 'Confiaron en nosotros'."""
+    entrega = get_object_or_404(EntregaInstagram, pk=pk)
+    entrega.activo = not entrega.activo
+    entrega.save(update_fields=['activo'])
+    estado = "visible" if entrega.activo else "oculto"
+    messages.info(request, f"El posteo ({entrega.shortcode}) ahora está {estado} en la web.")
+    return redirect('catalogo:panel_dashboard')
+
+
+@user_passes_test(es_administrador, login_url='catalogo:panel_login')
+def panel_instagram_eliminar(request, pk):
+    """Elimina un posteo de Instagram."""
+    entrega = get_object_or_404(EntregaInstagram, pk=pk)
+    if request.method == 'POST':
+        if entrega.imagen:
+            entrega.imagen.delete(save=False)
+        entrega.delete()
+        messages.success(request, "Posteo de entrega eliminado correctamente.")
+    return redirect('catalogo:panel_dashboard')
+

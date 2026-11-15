@@ -18,4 +18,9 @@ urlpatterns = [
     path('panel/vehiculo/<int:pk>/toggle/', views.panel_vehiculo_toggle_disponible, name='panel_vehiculo_toggle'),
     path('panel/vehiculo/<int:pk>/toggle-destacado/', views.panel_vehiculo_toggle_destacado, name='panel_vehiculo_toggle_destacado'),
     path('panel/imagen/<int:imagen_id>/eliminar/', views.panel_imagen_eliminar, name='panel_imagen_eliminar'),
+
+    # Posteos de Instagram (Entregas)
+    path('panel/instagram/agregar/', views.panel_instagram_agregar, name='panel_instagram_agregar'),
+    path('panel/instagram/<int:pk>/toggle/', views.panel_instagram_toggle, name='panel_instagram_toggle'),
+    path('panel/instagram/<int:pk>/eliminar/', views.panel_instagram_eliminar, name='panel_instagram_eliminar'),
 ]

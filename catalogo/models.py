@@ -131,3 +131,24 @@ class VehiculoImagen(models.Model):
                 self.imagen = convertir_imagen_a_webp(self.imagen)
         super().save(*args, **kwargs)
 
+
+class EntregaInstagram(models.Model):
+    url_post = models.URLField("URL del Post de Instagram", max_length=500)
+    shortcode = models.CharField("Código corto de Instagram", max_length=100, unique=True)
+    imagen = models.ImageField("Fotografía de la entrega", upload_to='entregas/', max_length=300)
+    caption = models.TextField("Texto descriptivo / felicitaciones", blank=True)
+    hashtags = models.CharField("Hashtags", max_length=300, blank=True, default="#AutomovilesSantillan #NuevosIngresos #QuemúQuemú")
+    fecha_texto = models.CharField("Fecha visible", max_length=100, blank=True, default="ENTREGA RECIENTE")
+    orden = models.PositiveSmallIntegerField("Orden de visualización", default=0, help_text="Menor número se muestra primero")
+    activo = models.BooleanField("Visible en la web", default=True)
+    creado_el = models.DateTimeField("Fecha de carga", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Entrega de Instagram"
+        verbose_name_plural = "Entregas de Instagram"
+        ordering = ['-creado_el']
+
+    def __str__(self):
+        return f"Entrega {self.shortcode} - {self.fecha_texto}"
+
+
