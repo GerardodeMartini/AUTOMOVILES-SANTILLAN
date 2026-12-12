@@ -1,0 +1,53 @@
+# =============================================================================
+# .agentignore — Optimización de contexto para Agentes de IA y LLMs locales
+# Proyecto: Catálogo Web Concesionaria (Django + PostgreSQL + Bootstrap 5)
+# =============================================================================
+
+# 1. Entornos virtuales de Python
+venv/
+.venv/
+env/
+ENV/
+
+# 2. Caché, compilados y herramientas de análisis de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+.eggs/
+
+# 3. Archivos multimedia y estáticos recopilados / de terceros
+# (Se preservan carpetas propias de código fuente como static/css/ y static/js/)
+media/
+staticfiles/
+static/vendor/
+static/bootstrap/
+
+# 4. Bases de datos locales, respaldos y logs
+*.sqlite3
+*.sqlite3-journal
+*.db
+*.sql
+*.dump
+*.log
+logs/
+
+# 5. Dependencias frontend y artefactos de empaquetado
+node_modules/
+dist/
+build/
+
+# 6. Sistema operativo, control de versiones, IDEs y variables sensibles
+.git/
+.vscode/
+.idea/
+.env
+.env.*
+.DS_Store
+*.DS_Store
+Thumbs.db
+
+# 7. Archivos temporales / scratch
+scratch/

@@ -591,6 +591,53 @@
             color: #ffffff !important;
         }
 
+        /* Bloque de Horarios de atención en Footer */
+        .footer-hours-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(114, 197, 214, 0.28);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.76rem;
+            line-height: 1.5;
+            color: #b8bccd;
+            text-align: left;
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        .footer-hours-title {
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-hours-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 2px;
+        }
+
+        .footer-hours-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer-hours-day {
+            color: #b8bccd;
+            font-weight: 600;
+        }
+
+        .footer-hours-time {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
         /* Redes Sociales en Footer */
         .footer-social-icon {
             display: inline-flex;
@@ -901,14 +948,14 @@
         <div class="container text-center text-md-start">
             <div class="row gy-4 align-items-center">
                 <!-- Columna 1: Logo Redondo centrado -->
-                <div class="col-lg-4 col-md-6 text-center d-flex flex-column align-items-center justify-content-center">
+                <div class="col-lg-2 col-md-6 text-center d-flex flex-column align-items-center justify-content-center">
                     <div>
                         <img src="{% static 'img/logo_redondo.png' %}" alt="Logo Automóviles Santillán" class="footer-round-logo">
                     </div>
                 </div>
 
-                <!-- Columna 2: Botones de Inicio, Catálogo, WhatsApp y Redes Sociales (diseño compacto, alineados al margen izquierdo) -->
-                <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center my-2 my-md-0">
+                <!-- Columna 2: Botones de Inicio, Catálogo, WhatsApp y Redes Sociales -->
+                <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center justify-content-center my-2 my-md-0">
                     <div class="d-flex flex-column align-items-start gap-2" style="width: fit-content; max-width: 100%;">
                         <!-- 1. Navegación: Inicio y Catálogo -->
                         <div class="d-flex flex-wrap align-items-center gap-2">
@@ -945,8 +992,30 @@
                     </div>
                 </div>
 
-                <!-- Columna 3: Datos de Contacto y Ubicación con Google Maps -->
-                <div class="col-lg-4 col-md-12 text-center text-lg-end">
+                <!-- Columna 3: Horarios de atención -->
+                <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center justify-content-center">
+                    <div class="footer-hours-box">
+                        <div class="footer-hours-title">
+                            <i class="bi bi-clock-fill" style="color: #72c5d6;"></i>
+                            <span>Horarios de atención</span>
+                        </div>
+                        <div class="footer-hours-row">
+                            <span class="footer-hours-day">Lun a Vie:</span>
+                            <span class="footer-hours-time">8:00–12:30 · 16:00–20:00</span>
+                        </div>
+                        <div class="footer-hours-row">
+                            <span class="footer-hours-day">Sábados:</span>
+                            <span class="footer-hours-time">8:30–12:15</span>
+                        </div>
+                        <div class="footer-hours-row">
+                            <span class="footer-hours-day">Dom y feriados:</span>
+                            <span class="fw-bold" style="color: #ff6b6b;">Cerrado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna 4: Datos de Contacto y Ubicación con Google Maps -->
+                <div class="col-lg-4 col-md-6 text-center text-lg-end">
                     <div class="d-inline-block text-center text-lg-end" style="max-width: 370px; width: 100%;">
                         <!-- 1. Mapa interactivo de Google Maps embebido (por encima de la dirección) -->
                         <div class="footer-map-container mb-2">

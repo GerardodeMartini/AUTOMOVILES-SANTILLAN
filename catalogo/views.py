@@ -47,6 +47,14 @@ def lista_vehiculos(request):
             q_filtros |= Q(anio=int(busqueda))
         vehiculos = vehiculos.filter(q_filtros)
 
+    # Sección "Autos Destacados": unidades destacadas y disponibles para la portada del catálogo
+    autos_destacados = (
+        Vehiculo.objects.filter(disponible=True, destacado=True)
+        .prefetch_related(
+            Prefetch('imagenes', queryset=VehiculoImagen.objects.order_by('orden', 'id'))
+        )
+    )
+
     categorias = Vehiculo.Categoria.choices
     # Contar únicamente los vehículos visibles/disponibles para venta
     total_disponibles = Vehiculo.objects.filter(disponible=True).count()
@@ -58,6 +66,7 @@ def lista_vehiculos(request):
 
     context = {
         'vehiculos': vehiculos,
+        'autos_destacados': autos_destacados,
         'entregas': entregas,
         'categorias': categorias,
         'categoria_seleccionada': categoria_seleccionada,

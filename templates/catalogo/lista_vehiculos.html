@@ -5,6 +5,437 @@
 
 {% block main_class %}p-0{% endblock %}
 
+{% block extra_head %}
+<style>
+    /* ==========================================================================
+       SECCIÓN AUTOS DESTACADOS — Carrusel Vitrina 2 Columnas + Miniaturas + Zoom
+       ========================================================================== */
+    .destacado-showcase-card {
+        border: 2px solid #f59e0b;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 10px 28px -8px rgba(1, 7, 44, 0.14);
+    }
+
+    .destacado-slide-row {
+        min-height: 360px;
+    }
+
+    .destacado-img-col {
+        position: relative;
+        height: 360px;
+        background: radial-gradient(circle, #060e3b 0%, #01072c 100%);
+        overflow: hidden;
+    }
+
+    .destacado-img-clickable {
+        cursor: zoom-in;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        display: block;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        text-align: left;
+    }
+
+    .destacado-img-clickable img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.45s ease;
+        display: block;
+    }
+
+    .destacado-img-clickable:hover img {
+        transform: scale(1.04);
+    }
+
+    .destacado-zoom-hint {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        background: rgba(1, 7, 44, 0.82);
+        backdrop-filter: blur(6px);
+        color: #ffffff;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        z-index: 3;
+        transition: background-color 0.25s ease, transform 0.25s ease;
+        pointer-events: none;
+    }
+
+    .destacado-img-clickable:hover .destacado-zoom-hint {
+        background: #e90b0f;
+        border-color: #e90b0f;
+        transform: translateY(-2px);
+    }
+
+    .destacado-info-col {
+        height: 360px;
+        display: flex;
+        flex-direction: column;
+        padding: 1.75rem 2rem;
+        background: #ffffff;
+    }
+
+    .destacado-desc-clamp {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        line-height: 1.55;
+    }
+
+    .destacado-specs-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+
+    .destacado-spec-pill {
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        color: #1e293b;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 4px 11px;
+        border-radius: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .destacado-spec-pill i {
+        color: #e90b0f;
+    }
+
+    /* Botones Anterior / Siguiente en el encabezado */
+    .destacado-nav-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #01072c;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+    .destacado-nav-btn:hover {
+        background: #01072c;
+        border-color: #01072c;
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    /* Tira de Mini-Imágenes debajo del carrusel */
+    .destacados-thumbs-track {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        overflow-x: auto;
+        padding: 0.85rem 0.25rem 0.35rem;
+        scrollbar-width: thin;
+    }
+
+    @media (max-width: 767px) {
+        .destacados-thumbs-track {
+            justify-content: flex-start;
+        }
+        .destacado-slide-row {
+            min-height: auto;
+        }
+        .destacado-img-col {
+            height: 235px;
+        }
+        .destacado-info-col {
+            height: auto;
+            min-height: 295px;
+            padding: 1.25rem;
+        }
+    }
+
+    .destacado-thumb-btn {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 5px 10px 5px 5px;
+        background: #ffffff;
+        border: 2px solid #cbd5e1;
+        border-radius: 12px;
+        cursor: pointer;
+        flex-shrink: 0;
+        opacity: 0.68;
+        transition: all 0.25s ease;
+        text-align: left;
+        max-width: 220px;
+    }
+
+    .destacado-thumb-btn:hover {
+        opacity: 0.95;
+        border-color: #94a3b8;
+        transform: translateY(-2px);
+    }
+
+    .destacado-thumb-btn.active {
+        opacity: 1;
+        border-color: #f59e0b;
+        background: #fffbeb;
+        box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+        transform: translateY(-2px);
+    }
+
+    .destacado-thumb-img {
+        width: 64px;
+        height: 46px;
+        border-radius: 8px;
+        object-fit: cover;
+        background: #01072c;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #94a3b8;
+    }
+
+    .destacado-thumb-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.2;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .destacado-thumb-year {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #64748b;
+        display: block;
+    }
+
+    /* Modal Visor de Imagen Completa (Lightbox) */
+    #modalImagenDestacado .modal-content {
+        background: rgba(1, 7, 44, 0.96);
+        border: 1px solid rgba(114, 197, 214, 0.25);
+        border-radius: 16px;
+        backdrop-filter: blur(10px);
+    }
+
+    .lightbox-img-stage {
+        position: relative;
+        min-height: 320px;
+        max-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem 1rem 1rem;
+    }
+
+    #lightboxDestacadoImg {
+        max-width: 100%;
+        max-height: 76vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-nav-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(1, 7, 44, 0.75);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        transition: all 0.2s ease;
+        z-index: 5;
+    }
+
+    .lightbox-nav-arrow:hover {
+        background: #e90b0f;
+        border-color: #e90b0f;
+    }
+
+    .lightbox-nav-arrow.prev { left: 16px; }
+    .lightbox-nav-arrow.next { right: 16px; }
+
+    /* Caja de filtros integrada dentro de Catálogo Completo */
+    .catalogo-filter-card {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid #e90b0f;
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+        padding: 0.95rem 1.25rem;
+    }
+
+    /* ==========================================================================
+       SECCIÓN MARCAS LÍDERES — Carrusel Infinito Derecha a Izquierda (Gris -> Color)
+       ========================================================================== */
+    .brands-marquee-section {
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .brands-marquee-viewport {
+        width: 100%;
+        overflow: hidden;
+        padding: 0.65rem 0 0.85rem;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 7%, #000000 93%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000000 7%, #000000 93%, transparent 100%);
+    }
+
+    .brands-marquee-track {
+        display: flex;
+        width: max-content;
+        animation: brandsScrollRTL 34s linear infinite;
+        will-change: transform;
+    }
+
+    .brands-marquee-track:hover {
+        animation-play-state: paused;
+    }
+
+    .brands-marquee-set {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    @keyframes brandsScrollRTL {
+        0% {
+            transform: translate3d(0, 0, 0);
+        }
+        100% {
+            transform: translate3d(-50%, 0, 0);
+        }
+    }
+
+    .brand-marquee-card {
+        --brand-color: #01072c;
+        --brand-glow: rgba(1, 7, 44, 0.18);
+        width: 172px;
+        height: 86px;
+        background: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        text-decoration: none;
+        flex-shrink: 0;
+        filter: grayscale(100%) contrast(0.88);
+        opacity: 0.56;
+        transition: filter 0.28s ease, opacity 0.28s ease, transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+    }
+
+    .brand-marquee-card img.brand-marquee-img {
+        max-width: 130px;
+        max-height: 54px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+    }
+
+    .brand-marquee-card:hover,
+    .brand-marquee-card:focus-visible {
+        filter: grayscale(0%) contrast(1);
+        opacity: 1;
+        background: #ffffff;
+        border-color: var(--brand-color);
+        box-shadow: 0 10px 24px -6px var(--brand-glow);
+        transform: translateY(-3px) scale(1.04);
+    }
+
+    /* ==========================================================================
+       SECCIÓN FORMULARIO DE CONTACTO DIRECTO CON PABLO
+       ========================================================================== */
+    .contacto-pablo-section {
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .contacto-pablo-card {
+        max-width: 720px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-top: 4px solid #e90b0f;
+        border-radius: 18px;
+        box-shadow: 0 14px 34px -10px rgba(1, 7, 44, 0.14);
+        padding: 2.25rem 2.5rem;
+    }
+
+    @media (max-width: 576px) {
+        .contacto-pablo-card {
+            padding: 1.5rem 1.25rem;
+        }
+    }
+
+    .contacto-pablo-card .form-control {
+        border-radius: 10px;
+        border: 1.5px solid #cbd5e1;
+        padding: 0.68rem 0.95rem;
+        font-size: 0.95rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contacto-pablo-card .form-control:focus {
+        border-color: #01072c;
+        box-shadow: 0 0 0 0.2rem rgba(1, 7, 44, 0.12);
+    }
+
+    .btn-enviar-pablo {
+        background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+        border: none;
+        color: #ffffff;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        padding: 0.78rem 2rem;
+        border-radius: 50px;
+        box-shadow: 0 6px 18px rgba(22, 163, 74, 0.32);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-enviar-pablo:hover {
+        color: #ffffff;
+        filter: brightness(1.06);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(22, 163, 74, 0.42);
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <!-- PORTADA FULL-WIDTH: Unida al header arriba y a la barra de filtros abajo, sin márgenes -->
 <div class="hero-portada-fullwidth">
@@ -56,92 +487,349 @@
     </div>
 </div>
 
-<!-- BARRA DE FILTROS Y BÚSQUEDA PEGADA DIRECTAMENTE AL BORDE INFERIOR DE LA PORTADA -->
-<div id="catalogo" class="filter-bar-attached" style="scroll-margin-top: 100px;">
-    <div class="container">
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
-            <div class="d-flex align-items-center gap-2 text-nowrap">
-                <i class="bi bi-funnel-fill text-danger fs-5"></i>
-                <span class="fw-bold text-dark">Filtrar por Categoría:</span>
+<!-- SECCIÓN: AUTOS DESTACADOS (Debajo de la portada: Carrusel 1 a 1 cada 5s + Miniaturas + Visor Imagen Completa) -->
+{% if autos_destacados %}
+<section id="autos-destacados" class="py-4" style="background: linear-gradient(180deg, #ffffff 0%, #f6f8fb 100%); border-top: 3px solid #e90b0f; border-bottom: 1px solid #e2e8f0;">
+    <div class="container pt-3 pb-2">
+
+        <!-- Encabezado de la sección + Controles rápidos -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-star-fill text-warning fs-4"></i>
+                <h2 class="fw-bold text-dark h3 mb-0" style="letter-spacing: -0.5px;">Autos Destacados</h2>
+                <span id="destacadosCounterBadge" class="badge bg-warning-subtle text-dark border border-warning rounded-pill ms-1 fw-bold">
+                    1 / {{ autos_destacados|length }}
+                </span>
             </div>
 
-            <!-- Botonera de Categorías (Visible en pantallas medianas y grandes) -->
-            <div class="d-none d-md-flex flex-wrap gap-2">
-                <a href="{% url 'catalogo:lista_vehiculos' %}{% if busqueda %}?q={{ busqueda|urlencode }}{% endif %}#catalogo" 
-                   class="btn btn-sm {% if not categoria_seleccionada %}btn-dark text-white fw-bold{% else %}btn-outline-secondary{% endif %} rounded-pill px-3">
-                    Todas
-                </a>
+            {% if autos_destacados|length > 1 %}
+            <div class="d-flex align-items-center gap-2">
+                <button class="destacado-nav-btn" type="button" data-bs-target="#carouselAutosDestacados" data-bs-slide="prev" title="Destacado anterior" aria-label="Anterior">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button class="destacado-nav-btn" type="button" data-bs-target="#carouselAutosDestacados" data-bs-slide="next" title="Siguiente destacado" aria-label="Siguiente">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+            {% endif %}
+        </div>
 
-                <!-- Filtro Destacados -->
-                <a href="{% url 'catalogo:lista_vehiculos' %}?categoria=destacados{% if busqueda %}&q={{ busqueda|urlencode }}{% endif %}#catalogo" 
-                   class="btn btn-sm {% if es_destacados %}btn-warning text-dark fw-bold shadow-sm border-warning{% else %}btn-outline-warning text-dark fw-semibold{% endif %} rounded-pill px-3 d-inline-flex align-items-center gap-1">
-                    <i class="bi bi-star-fill text-warning"></i>
-                    <span>Destacados</span>
-                    {% if total_destacados > 0 %}
-                        <span class="badge bg-dark text-warning rounded-pill ms-1" style="font-size: 0.7rem;">{{ total_destacados }}</span>
-                    {% endif %}
-                </a>
+        <!-- Carrusel Principal (1 auto destacado a la vez, rotación cada 5 segundos) -->
+        <div id="carouselAutosDestacados"
+             class="carousel slide"
+             {% if autos_destacados|length > 1 %}data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="hover"{% else %}data-bs-interval="false"{% endif %}>
 
-                {% for valor, etiqueta in categorias %}
-                    <a href="{% url 'catalogo:lista_vehiculos' %}?categoria={{ valor|urlencode }}{% if busqueda %}&q={{ busqueda|urlencode }}{% endif %}#catalogo" 
-                       class="btn btn-sm {% if categoria_seleccionada == valor and not es_destacados %}btn-danger text-white fw-bold shadow-sm{% else %}btn-outline-secondary{% endif %} rounded-pill px-3">
-                        {{ etiqueta }}
-                    </a>
+            <div class="carousel-inner destacado-showcase-card">
+                {% for vehiculo in autos_destacados %}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}" data-index="{{ forloop.counter0 }}">
+                        <!-- Lista oculta de todas las fotos de este vehículo para el visor de imagen completa -->
+                        <div class="d-none destacado-fotos-list"
+                             data-titulo="{{ vehiculo.marca }} {{ vehiculo.modelo }} ({{ vehiculo.anio }})"
+                             data-detalle-url="{{ vehiculo.get_absolute_url }}">
+                            {% for img in vehiculo.imagenes.all %}
+                                {% if img.imagen %}
+                                    <span data-src="{{ img.imagen.url }}"></span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        <div class="row g-0 destacado-slide-row">
+                            <!-- Columna Izquierda: Foto Grande (Click para ver imagen completa) -->
+                            <div class="col-md-6 col-lg-6 destacado-img-col">
+                                {% if vehiculo.primera_imagen and vehiculo.primera_imagen.imagen %}
+                                    <button type="button"
+                                            class="destacado-img-clickable js-open-destacado-lightbox"
+                                            aria-label="Ver imagen completa de {{ vehiculo.marca }} {{ vehiculo.modelo }}"
+                                            title="Hacé clic para ver la imagen completa">
+                                        <img src="{{ vehiculo.primera_imagen.imagen.url }}"
+                                             alt="{{ vehiculo.marca }} {{ vehiculo.modelo }}"
+                                             {% if not forloop.first %}loading="lazy"{% endif %}>
+                                        <span class="badge-categoria">{{ vehiculo.categoria }}</span>
+                                        <span class="badge-anio">{{ vehiculo.anio }}</span>
+                                        <span class="badge-destacado">
+                                            <i class="bi bi-star-fill text-warning"></i> DESTACADO
+                                        </span>
+                                        <span class="destacado-zoom-hint">
+                                            <i class="bi bi-arrows-fullscreen"></i>
+                                            <span>Ver imagen completa</span>
+                                        </span>
+                                    </button>
+                                {% else %}
+                                    <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-secondary bg-dark">
+                                        <i class="bi bi-camera fs-1 mb-2"></i>
+                                        <span class="small">Sin fotografía disponible</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Columna Derecha: Ficha del Vehículo Destacado -->
+                            <div class="col-md-6 col-lg-6">
+                                <div class="destacado-info-col">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                        <h3 class="fw-bold text-dark h4 mb-0">
+                                            {{ vehiculo.marca }} {{ vehiculo.modelo }}
+                                        </h3>
+                                        <span class="badge bg-warning-subtle text-dark border border-warning fw-semibold rounded-pill flex-shrink-0">
+                                            <i class="bi bi-star-fill text-warning me-1"></i> Selección Destacada
+                                        </span>
+                                    </div>
+
+                                    {% if vehiculo.precio %}
+                                        <div class="mb-3">
+                                            <span class="fs-4 fw-bold text-danger">$ {{ vehiculo.precio|floatformat:2 }}</span>
+                                        </div>
+                                    {% else %}
+                                        <div class="mb-3">
+                                            <span class="badge bg-secondary-subtle text-secondary fw-semibold px-3 py-2 rounded-pill">Consultar precio</span>
+                                        </div>
+                                    {% endif %}
+
+                                    <!-- Especificaciones rápidas -->
+                                    <div class="destacado-specs-pills mb-3">
+                                        <span class="destacado-spec-pill"><i class="bi bi-calendar-event"></i> {{ vehiculo.anio }}</span>
+                                        <span class="destacado-spec-pill"><i class="bi bi-cpu"></i> {{ vehiculo.motor }}</span>
+                                        <span class="destacado-spec-pill"><i class="bi bi-gear"></i> {{ vehiculo.transmision }}</span>
+                                        <span class="destacado-spec-pill"><i class="bi bi-compass"></i> {{ vehiculo.traccion }}</span>
+                                        <span class="destacado-spec-pill"><i class="bi bi-fuel-pump"></i> {{ vehiculo.combustible }}</span>
+                                    </div>
+
+                                    {% if vehiculo.descripcion %}
+                                        <p class="text-muted small mb-3 destacado-desc-clamp">{{ vehiculo.descripcion }}</p>
+                                    {% endif %}
+
+                                    <!-- Acciones -->
+                                    <div class="mt-auto pt-2 d-flex flex-wrap align-items-center gap-2">
+                                        <a href="{{ vehiculo.get_absolute_url }}" class="btn btn-danger fw-semibold d-inline-flex align-items-center gap-2 px-4 rounded-pill shadow-sm">
+                                            <span>Ver más detalles</span>
+                                            <i class="bi bi-arrow-right"></i>
+                                        </a>
+                                        {% if vehiculo.primera_imagen and vehiculo.primera_imagen.imagen %}
+                                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 d-inline-flex align-items-center gap-1 js-open-destacado-lightbox">
+                                                <i class="bi bi-zoom-in"></i>
+                                                <span>Ampliar foto</span>
+                                            </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 {% endfor %}
             </div>
+        </div>
 
-            <!-- Buscador de marcas y modelos (búsqueda global en todo el catálogo) -->
-            <form method="get" action="{% url 'catalogo:lista_vehiculos' %}#catalogo" class="d-flex align-items-center" style="min-width: 260px;">
-                {% if categoria_seleccionada %}
-                    <input type="hidden" name="categoria" value="{{ categoria_seleccionada }}">
-                {% endif %}
-                <div class="input-group input-group-sm">
-                    <input type="text" name="q" value="{{ busqueda }}" class="form-control rounded-start-pill ps-3" placeholder="Buscar marca, modelo, motor..." aria-label="Buscar vehículo">
-                    {% if busqueda %}
-                        <a href="{% url 'catalogo:lista_vehiculos' %}{% if categoria_seleccionada %}?categoria={{ categoria_seleccionada|urlencode }}{% endif %}#catalogo" class="btn btn-outline-secondary d-flex align-items-center px-2" title="Limpiar búsqueda">
-                            <i class="bi bi-x-lg"></i>
-                        </a>
+        <!-- Mini-imágenes debajo para cambiar de auto destacado manualmente -->
+        <div id="destacadosThumbsTrack" class="destacados-thumbs-track" role="tablist" aria-label="Seleccionar auto destacado">
+            {% for vehiculo in autos_destacados %}
+                <button type="button"
+                        class="destacado-thumb-btn {% if forloop.first %}active{% endif %}"
+                        data-slide-to="{{ forloop.counter0 }}"
+                        aria-label="Mostrar {{ vehiculo.marca }} {{ vehiculo.modelo }}"
+                        aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
+                    {% if vehiculo.primera_imagen and vehiculo.primera_imagen.imagen %}
+                        <img src="{{ vehiculo.primera_imagen.imagen.url }}"
+                             alt="{{ vehiculo.marca }} {{ vehiculo.modelo }}"
+                             class="destacado-thumb-img"
+                             loading="lazy">
+                    {% else %}
+                        <span class="destacado-thumb-img">
+                            <i class="bi bi-camera"></i>
+                        </span>
                     {% endif %}
-                    <button class="btn btn-danger rounded-end-pill px-3" type="submit" title="Buscar">
-                        <i class="bi bi-search"></i>
-                    </button>
-                </div>
-            </form>
-
-            <!-- Dropdown de Categorías (Optimizado para móviles) -->
-            <div class="d-md-none dropdown w-100">
-                <button class="btn btn-outline-dark dropdown-toggle w-100 d-flex justify-content-between align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <span>
-                        <i class="bi bi-tags me-1"></i>
-                        {% if es_destacados %}
-                            Categoría: <strong>⭐ Destacados</strong>
-                        {% elif categoria_seleccionada %}
-                            Categoría: <strong>{{ categoria_seleccionada }}</strong>
-                        {% else %}
-                            Todas las Categorías
-                        {% endif %}
+                    <span class="overflow-hidden">
+                        <span class="destacado-thumb-title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</span>
+                        <span class="destacado-thumb-year">{{ vehiculo.anio }} · {{ vehiculo.categoria }}</span>
                     </span>
                 </button>
-                <ul class="dropdown-menu w-100 shadow">
-                    <li>
-                        <a class="dropdown-item {% if not categoria_seleccionada %}active bg-danger{% endif %}" href="{% url 'catalogo:lista_vehiculos' %}{% if busqueda %}?q={{ busqueda|urlencode }}{% endif %}#catalogo">
-                            Todas las Categorías
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item {% if es_destacados %}active bg-warning text-dark fw-bold{% endif %}" href="{% url 'catalogo:lista_vehiculos' %}?categoria=destacados{% if busqueda %}&q={{ busqueda|urlencode }}{% endif %}#catalogo">
-                            <i class="bi bi-star-fill text-warning me-1"></i> ⭐ Solo Destacados ({{ total_destacados }})
-                        </a>
-                    </li>
-                    <li><hr class="dropdown-divider"></li>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<!-- MODAL: Visor de Imagen Completa para Autos Destacados -->
+<div class="modal fade" id="modalImagenDestacado" tabindex="-1" aria-labelledby="modalImagenDestacadoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content text-white shadow-lg">
+            <div class="modal-header border-0 pb-1 px-4 pt-3 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <i class="bi bi-star-fill text-warning"></i>
+                    <h5 class="modal-title fw-bold mb-0 fs-6" id="modalImagenDestacadoLabel">Vehículo Destacado</h5>
+                    <span id="lightboxFotoCounter" class="badge bg-light text-dark rounded-pill ms-1 d-none">1 / 1</span>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <a id="lightboxDetalleLink" href="#" class="btn btn-sm btn-danger rounded-pill px-3 fw-semibold">
+                        Ver ficha completa <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+            </div>
+            <div class="modal-body p-2">
+                <div class="lightbox-img-stage">
+                    <button type="button" id="lightboxPrevBtn" class="lightbox-nav-arrow prev d-none" aria-label="Foto anterior">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <img id="lightboxDestacadoImg" src="" alt="Imagen completa del vehículo destacado">
+                    <button type="button" id="lightboxNextBtn" class="lightbox-nav-arrow next d-none" aria-label="Foto siguiente">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- SECCIÓN: MARCAS LÍDERES (Carrusel infinito derecha a izquierda, de gris a color oficial en hover) -->
+<section id="marcas-trabajadas" class="brands-marquee-section py-4" {% if not autos_destacados %}style="border-top: 3px solid #e90b0f;"{% endif %}>
+    <div class="container text-center mb-3">
+        <h3 class="fw-bold text-dark h4 mb-1" style="letter-spacing: -0.4px;">
+            Trabajamos con las marcas líderes del mercado
+        </h3>
+        <p class="text-secondary small mb-0">
+            Seleccionamos unidades multimarca verificadas para garantizarte calidad y confianza en tu próximo vehículo.
+        </p>
+    </div>
+
+    <!-- Carrusel infinito continuo de derecha a izquierda con logos originales oficiales -->
+    <div class="brands-marquee-viewport">
+        <div class="brands-marquee-track">
+            {% for repeticion in "12" %}
+            <div class="brands-marquee-set" {% if not forloop.first %}aria-hidden="true"{% endif %}>
+                <a href="{% url 'catalogo:lista_vehiculos' %}?q=Ford#catalogo" class="brand-marquee-card js-brand-quickfilter" style="--brand-color: #003478; --brand-glow: rgba(0, 52, 120, 0.28);" title="Ver unidades Ford">
+                    <img src="{% static 'img/marcas/ford.png' %}" alt="Ford" class="brand-marquee-img">
+                </a>
+                <a href="{% url 'catalogo:lista_vehiculos' %}?q=Volkswagen#catalogo" class="brand-marquee-card js-brand-quickfilter" style="--brand-color: #001e50; --brand-glow: rgba(0, 30, 80, 0.28);" title="Ver unidades Volkswagen">
+                    <img src="{% static 'img/marcas/volkswagen.png' %}" alt="Volkswagen" class="brand-marquee-img">
+                </a>
+                <a href="{% url 'catalogo:lista_vehiculos' %}?q=Chevrolet#catalogo" class="brand-marquee-card js-brand-quickfilter" style="--brand-color: #d89e20; --brand-glow: rgba(216, 158, 32, 0.32);" title="Ver unidades Chevrolet">
+                    <img src="{% static 'img/marcas/chevrolet.png' %}" alt="Chevrolet" class="brand-marquee-img">
+                </a>
+                <a href="{% url 'catalogo:lista_vehiculos' %}?q=Chery#catalogo" class="brand-marquee-card js-brand-quickfilter" style="--brand-color: #c8102e; --brand-glow: rgba(200, 16, 46, 0.28);" title="Ver unidades Chery">
+                    <img src="{% static 'img/marcas/chery.png' %}" alt="Chery" class="brand-marquee-img">
+                </a>
+                <a href="{% url 'catalogo:lista_vehiculos' %}?q=Renault#catalogo" class="brand-marquee-card js-brand-quickfilter" style="--brand-color: #d49a00; --brand-glow: rgba(212, 154, 0, 0.32);" title="Ver unidades Renault">
+                    <img src="{% static 'img/marcas/renault.png' %}" alt="Renault" class="brand-marquee-img">
+                </a>
+                <a href="{% url 'catalogo:lista_vehiculos' %}?q=Peugeot#catalogo" class="brand-marquee-card js-brand-quickfilter" style="--brand-color: #003087; --brand-glow: rgba(0, 48, 135, 0.28);" title="Ver unidades Peugeot">
+                    <img src="{% static 'img/marcas/peugeot.png' %}" alt="Peugeot" class="brand-marquee-img">
+                </a>
+                <a href="{% url 'catalogo:lista_vehiculos' %}?q=Toyota#catalogo" class="brand-marquee-card js-brand-quickfilter" style="--brand-color: #eb0a1e; --brand-glow: rgba(235, 10, 30, 0.28);" title="Ver unidades Toyota">
+                    <img src="{% static 'img/marcas/toyota.png' %}" alt="Toyota" class="brand-marquee-img">
+                </a>
+                <a href="{% url 'catalogo:lista_vehiculos' %}?q=Fiat#catalogo" class="brand-marquee-card js-brand-quickfilter" style="--brand-color: #e30613; --brand-glow: rgba(227, 6, 19, 0.28);" title="Ver unidades Fiat">
+                    <img src="{% static 'img/marcas/fiat.png' %}" alt="Fiat" class="brand-marquee-img">
+                </a>
+                <a href="{% url 'catalogo:lista_vehiculos' %}?q=Citroen#catalogo" class="brand-marquee-card js-brand-quickfilter" style="--brand-color: #d91921; --brand-glow: rgba(217, 25, 33, 0.28);" title="Ver unidades Citroën">
+                    <img src="{% static 'img/marcas/citroen.png' %}" alt="Citroën" class="brand-marquee-img">
+                </a>
+                <a href="{% url 'catalogo:lista_vehiculos' %}?q=Nissan#catalogo" class="brand-marquee-card js-brand-quickfilter" style="--brand-color: #c3002f; --brand-glow: rgba(195, 0, 47, 0.28);" title="Ver unidades Nissan">
+                    <img src="{% static 'img/marcas/nissan.png' %}" alt="Nissan" class="brand-marquee-img">
+                </a>
+                <a href="{% url 'catalogo:lista_vehiculos' %}?q=Jeep#catalogo" class="brand-marquee-card js-brand-quickfilter" style="--brand-color: #3b5b24; --brand-glow: rgba(59, 91, 36, 0.3);" title="Ver unidades Jeep">
+                    <img src="{% static 'img/marcas/jeep.png' %}" alt="Jeep" class="brand-marquee-img">
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- SECCIÓN: CATÁLOGO COMPLETO (Título + Filtros por Categoría y Búsqueda debajo de Marcas) -->
+<div id="catalogo" class="pt-4 pb-2" style="scroll-margin-top: 100px;">
+    <div class="container">
+        <!-- Título de la sección Catálogo Completo -->
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <i class="bi bi-car-front-fill text-danger fs-4"></i>
+            <h2 class="fw-bold text-dark h3 mb-0" style="letter-spacing: -0.5px;">Catálogo Completo</h2>
+        </div>
+
+        <!-- Barra de filtros y búsqueda integrada -->
+        <div class="catalogo-filter-card">
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+                <div class="d-flex align-items-center gap-2 text-nowrap">
+                    <i class="bi bi-funnel-fill text-danger fs-5"></i>
+                    <span class="fw-bold text-dark">Filtrar por Categoría:</span>
+                </div>
+
+                <!-- Botonera de Categorías (Visible en pantallas medianas y grandes) -->
+                <div class="d-none d-md-flex flex-wrap gap-2">
+                    <a href="{% url 'catalogo:lista_vehiculos' %}{% if busqueda %}?q={{ busqueda|urlencode }}{% endif %}#catalogo" 
+                       class="btn btn-sm {% if not categoria_seleccionada %}btn-dark text-white fw-bold{% else %}btn-outline-secondary{% endif %} rounded-pill px-3">
+                        Todas
+                    </a>
+
+                    <!-- Filtro Destacados -->
+                    <a href="{% url 'catalogo:lista_vehiculos' %}?categoria=destacados{% if busqueda %}&q={{ busqueda|urlencode }}{% endif %}#catalogo" 
+                       class="btn btn-sm {% if es_destacados %}btn-warning text-dark fw-bold shadow-sm border-warning{% else %}btn-outline-warning text-dark fw-semibold{% endif %} rounded-pill px-3 d-inline-flex align-items-center gap-1">
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <span>Destacados</span>
+                        {% if total_destacados > 0 %}
+                            <span class="badge bg-dark text-warning rounded-pill ms-1" style="font-size: 0.7rem;">{{ total_destacados }}</span>
+                        {% endif %}
+                    </a>
+
                     {% for valor, etiqueta in categorias %}
+                        <a href="{% url 'catalogo:lista_vehiculos' %}?categoria={{ valor|urlencode }}{% if busqueda %}&q={{ busqueda|urlencode }}{% endif %}#catalogo" 
+                           class="btn btn-sm {% if categoria_seleccionada == valor and not es_destacados %}btn-danger text-white fw-bold shadow-sm{% else %}btn-outline-secondary{% endif %} rounded-pill px-3">
+                            {{ etiqueta }}
+                        </a>
+                    {% endfor %}
+                </div>
+
+                <!-- Buscador de marcas y modelos (búsqueda global en todo el catálogo) -->
+                <form method="get" action="{% url 'catalogo:lista_vehiculos' %}#catalogo" class="d-flex align-items-center" style="min-width: 260px;">
+                    {% if categoria_seleccionada %}
+                        <input type="hidden" name="categoria" value="{{ categoria_seleccionada }}">
+                    {% endif %}
+                    <div class="input-group input-group-sm">
+                        <input type="text" name="q" value="{{ busqueda }}" class="form-control rounded-start-pill ps-3" placeholder="Buscar marca, modelo, motor..." aria-label="Buscar vehículo">
+                        {% if busqueda %}
+                            <a href="{% url 'catalogo:lista_vehiculos' %}{% if categoria_seleccionada %}?categoria={{ categoria_seleccionada|urlencode }}{% endif %}#catalogo" class="btn btn-outline-secondary d-flex align-items-center px-2" title="Limpiar búsqueda">
+                                <i class="bi bi-x-lg"></i>
+                            </a>
+                        {% endif %}
+                        <button class="btn btn-danger rounded-end-pill px-3" type="submit" title="Buscar">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Dropdown de Categorías (Optimizado para móviles) -->
+                <div class="d-md-none dropdown w-100">
+                    <button class="btn btn-outline-dark dropdown-toggle w-100 d-flex justify-content-between align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span>
+                            <i class="bi bi-tags me-1"></i>
+                            {% if es_destacados %}
+                                Categoría: <strong>⭐ Destacados</strong>
+                            {% elif categoria_seleccionada %}
+                                Categoría: <strong>{{ categoria_seleccionada }}</strong>
+                            {% else %}
+                                Todas las Categorías
+                            {% endif %}
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu w-100 shadow">
                         <li>
-                            <a class="dropdown-item {% if categoria_seleccionada == valor and not es_destacados %}active bg-danger{% endif %}" href="{% url 'catalogo:lista_vehiculos' %}?categoria={{ valor|urlencode }}{% if busqueda %}&q={{ busqueda|urlencode }}{% endif %}#catalogo">
-                                {{ etiqueta }}
+                            <a class="dropdown-item {% if not categoria_seleccionada %}active bg-danger{% endif %}" href="{% url 'catalogo:lista_vehiculos' %}{% if busqueda %}?q={{ busqueda|urlencode }}{% endif %}#catalogo">
+                                Todas las Categorías
                             </a>
                         </li>
-                    {% endfor %}
-                </ul>
+                        <li>
+                            <a class="dropdown-item {% if es_destacados %}active bg-warning text-dark fw-bold{% endif %}" href="{% url 'catalogo:lista_vehiculos' %}?categoria=destacados{% if busqueda %}&q={{ busqueda|urlencode }}{% endif %}#catalogo">
+                                <i class="bi bi-star-fill text-warning me-1"></i> ⭐ Solo Destacados ({{ total_destacados }})
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        {% for valor, etiqueta in categorias %}
+                            <li>
+                                <a class="dropdown-item {% if categoria_seleccionada == valor and not es_destacados %}active bg-danger{% endif %}" href="{% url 'catalogo:lista_vehiculos' %}?categoria={{ valor|urlencode }}{% if busqueda %}&q={{ busqueda|urlencode }}{% endif %}#catalogo">
+                                    {{ etiqueta }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
@@ -400,11 +1088,226 @@
 
     </div>
 </section>
+
+<!-- SECCIÓN: FORMULARIO DE CONTACTO DIRECTO CON PABLO -->
+<section id="contacto-directo" class="contacto-pablo-section py-5">
+    <div class="container">
+        <div class="contacto-pablo-card">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-dark h3 mb-2" style="letter-spacing: -0.5px;">
+                    Envianos tu consulta
+                </h2>
+                <div style="width: 55px; height: 3px; background: #e90b0f; margin: 8px auto 12px; border-radius: 2px;"></div>
+                <p class="text-secondary small mb-0">
+                    Completá el formulario y comunicate directamente con <strong>Pablo</strong> por WhatsApp para recibir asesoramiento inmediato.
+                </p>
+            </div>
+
+            <form id="formContactoPablo" novalidate>
+                <div class="row g-3">
+                    <!-- Nombre y Apellido -->
+                    <div class="col-md-6">
+                        <label for="contactoNombre" class="form-label fw-semibold text-dark small mb-1">
+                            <i class="bi bi-person-fill text-danger me-1"></i>Nombre y apellido
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="contactoNombre"
+                               name="nombre"
+                               placeholder="Ej: Juan Pérez"
+                               required>
+                        <div class="invalid-feedback">Por favor, ingresá tu nombre y apellido.</div>
+                    </div>
+
+                    <!-- Teléfono o Celular -->
+                    <div class="col-md-6">
+                        <label for="contactoTelefono" class="form-label fw-semibold text-dark small mb-1">
+                            <i class="bi bi-telephone-fill text-danger me-1"></i>Teléfono o celular
+                        </label>
+                        <input type="tel"
+                               class="form-control"
+                               id="contactoTelefono"
+                               name="telefono"
+                               placeholder="Ej: 2302 518898"
+                               required>
+                        <div class="invalid-feedback">Por favor, ingresá un teléfono o celular de contacto.</div>
+                    </div>
+
+                    <!-- Mensaje -->
+                    <div class="col-12">
+                        <label for="contactoMensaje" class="form-label fw-semibold text-dark small mb-1">
+                            <i class="bi bi-chat-dots-fill text-danger me-1"></i>Mensaje
+                        </label>
+                        <textarea class="form-control"
+                                  id="contactoMensaje"
+                                  name="mensaje"
+                                  rows="4"
+                                  placeholder="Escribí tu mensaje o consulta..."
+                                  required></textarea>
+                        <div class="invalid-feedback">Por favor, escribí tu mensaje.</div>
+                    </div>
+
+                    <!-- Botón Enviar -->
+                    <div class="col-12 text-center pt-2">
+                        <button type="submit" class="btn btn-enviar-pablo d-inline-flex align-items-center justify-content-center gap-2">
+                            <i class="bi bi-whatsapp fs-5"></i>
+                            <span>Enviar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="contactoPabloFeedback" class="alert alert-success rounded-3 py-2 px-3 mt-3 mb-0 small text-center d-none" role="status">
+                    <i class="bi bi-check-circle-fill me-1"></i>
+                    Abriendo conversación directa con <strong>Pablo</strong> en WhatsApp...
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
 {% endblock %}
 
 {% block extra_scripts %}
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        // =====================================================================
+        // Carrusel de Autos Destacados (5s + Miniaturas + Visor Imagen Completa)
+        // =====================================================================
+        (function initAutosDestacados() {
+            const carouselEl = document.getElementById('carouselAutosDestacados');
+            if (!carouselEl || typeof bootstrap === 'undefined') return;
+
+            const totalSlides = carouselEl.querySelectorAll('.carousel-item').length;
+            const thumbsTrack = document.getElementById('destacadosThumbsTrack');
+            const thumbBtns = thumbsTrack ? Array.from(thumbsTrack.querySelectorAll('.destacado-thumb-btn')) : [];
+            const counterBadge = document.getElementById('destacadosCounterBadge');
+
+            const carouselInstance = bootstrap.Carousel.getOrCreateInstance(carouselEl, {
+                interval: totalSlides > 1 ? 5000 : false,
+                ride: totalSlides > 1 ? 'carousel' : false,
+                pause: 'hover',
+                touch: true
+            });
+
+            // Click en mini-imágenes debajo para cambiar de auto destacado
+            thumbBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const idx = parseInt(this.getAttribute('data-slide-to'), 10);
+                    if (!isNaN(idx)) {
+                        carouselInstance.to(idx);
+                    }
+                });
+            });
+
+            // Sincronizar miniatura activa y contador sin mover el scroll vertical de la página
+            carouselEl.addEventListener('slide.bs.carousel', function (event) {
+                const nextIdx = event.to;
+                if (counterBadge) {
+                    counterBadge.textContent = (nextIdx + 1) + ' / ' + totalSlides;
+                }
+                thumbBtns.forEach(function (btn, i) {
+                    const isActive = i === nextIdx;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-current', isActive ? 'true' : 'false');
+                    if (isActive && thumbsTrack) {
+                        const targetLeft = btn.offsetLeft - (thumbsTrack.clientWidth / 2) + (btn.clientWidth / 2);
+                        thumbsTrack.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Visor Modal de Imagen Completa (Lightbox)
+            const modalEl = document.getElementById('modalImagenDestacado');
+            if (!modalEl) return;
+
+            const modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
+            const modalTitle = document.getElementById('modalImagenDestacadoLabel');
+            const modalImg = document.getElementById('lightboxDestacadoImg');
+            const modalCounter = document.getElementById('lightboxFotoCounter');
+            const modalDetalleLink = document.getElementById('lightboxDetalleLink');
+            const prevBtn = document.getElementById('lightboxPrevBtn');
+            const nextBtn = document.getElementById('lightboxNextBtn');
+
+            let currentFotos = [];
+            let currentFotoIdx = 0;
+
+            function renderLightboxFoto() {
+                if (!currentFotos.length) return;
+                modalImg.src = currentFotos[currentFotoIdx];
+                if (currentFotos.length > 1) {
+                    modalCounter.textContent = 'Foto ' + (currentFotoIdx + 1) + ' de ' + currentFotos.length;
+                    modalCounter.classList.remove('d-none');
+                    prevBtn.classList.remove('d-none');
+                    nextBtn.classList.remove('d-none');
+                } else {
+                    modalCounter.classList.add('d-none');
+                    prevBtn.classList.add('d-none');
+                    nextBtn.classList.add('d-none');
+                }
+            }
+
+            carouselEl.querySelectorAll('.js-open-destacado-lightbox').forEach(function (trigger) {
+                trigger.addEventListener('click', function () {
+                    const slideItem = this.closest('.carousel-item');
+                    if (!slideItem) return;
+                    const fotosContainer = slideItem.querySelector('.destacado-fotos-list');
+                    if (!fotosContainer) return;
+
+                    currentFotos = Array.from(fotosContainer.querySelectorAll('span[data-src]'))
+                        .map(function (el) { return el.getAttribute('data-src'); })
+                        .filter(Boolean);
+
+                    if (!currentFotos.length) return;
+                    currentFotoIdx = 0;
+
+                    if (modalTitle) {
+                        modalTitle.textContent = fotosContainer.getAttribute('data-titulo') || 'Vehículo Destacado';
+                    }
+                    if (modalDetalleLink) {
+                        modalDetalleLink.href = fotosContainer.getAttribute('data-detalle-url') || '#';
+                    }
+
+                    renderLightboxFoto();
+                    carouselInstance.pause();
+                    modalInstance.show();
+                });
+            });
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function () {
+                    if (currentFotos.length > 1) {
+                        currentFotoIdx = (currentFotoIdx - 1 + currentFotos.length) % currentFotos.length;
+                        renderLightboxFoto();
+                    }
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function () {
+                    if (currentFotos.length > 1) {
+                        currentFotoIdx = (currentFotoIdx + 1) % currentFotos.length;
+                        renderLightboxFoto();
+                    }
+                });
+            }
+
+            // Navegación con flechas del teclado dentro del visor de imagen completa
+            document.addEventListener('keydown', function (e) {
+                if (!modalEl.classList.contains('show') || currentFotos.length <= 1) return;
+                if (e.key === 'ArrowLeft') {
+                    prevBtn.click();
+                } else if (e.key === 'ArrowRight') {
+                    nextBtn.click();
+                }
+            });
+
+            // Reanudar rotación de 5s al cerrar la imagen ampliada
+            modalEl.addEventListener('hidden.bs.modal', function () {
+                if (totalSlides > 1) {
+                    carouselInstance.cycle();
+                }
+            });
+        })();
+
         // Interacción visual con el botón Me Gusta (tildar corazón sin números)
         function initInstagramLikes() {
             document.querySelectorAll('.ig-like-btn').forEach(function (btn) {
@@ -436,6 +1339,17 @@
             // Enlaces dentro del contenido (como "Quitar filtros")
             contentArea.querySelectorAll('a[href*="catalogo"]').forEach(function (link) {
                 link.onclick = handleFilterClick;
+            });
+
+            // Logos del carrusel de marcas: filtran el catálogo sin recargar y bajan suavemente a Catálogo Completo
+            document.querySelectorAll('.js-brand-quickfilter').forEach(function (brandLink) {
+                brandLink.onclick = function (e) {
+                    const href = this.getAttribute('href');
+                    if (!href) return;
+                    e.preventDefault();
+                    cargarCatalogoAjax(href);
+                    filterBar.scrollIntoView({ behavior: 'smooth' });
+                };
             });
 
             // Formulario de búsqueda
@@ -518,6 +1432,46 @@
                 if (target) {
                     target.scrollIntoView({ behavior: 'smooth' });
                 }
+            });
+        }
+
+        // Formulario de contacto directo al WhatsApp de Pablo (+54 9 2302 51-8898)
+        const formContactoPablo = document.getElementById('formContactoPablo');
+        if (formContactoPablo) {
+            formContactoPablo.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const inputNombre = document.getElementById('contactoNombre');
+                const inputTelefono = document.getElementById('contactoTelefono');
+                const inputMensaje = document.getElementById('contactoMensaje');
+                const feedbackEl = document.getElementById('contactoPabloFeedback');
+
+                const nombre = (inputNombre.value || '').trim();
+                const telefono = (inputTelefono.value || '').trim();
+                const mensaje = (inputMensaje.value || '').trim();
+
+                inputNombre.classList.toggle('is-invalid', !nombre);
+                inputTelefono.classList.toggle('is-invalid', !telefono);
+                inputMensaje.classList.toggle('is-invalid', !mensaje);
+
+                if (!nombre || !telefono || !mensaje) {
+                    return;
+                }
+
+                const textoWhatsApp = [
+                    'Hola Pablo, te escribo desde la web de Automóviles Santillán:',
+                    '',
+                    '• Nombre y apellido: ' + nombre,
+                    '• Teléfono / Celular: ' + telefono,
+                    '• Mensaje: ' + mensaje
+                ].join('\n');
+
+                const waUrl = 'https://wa.me/5492302518898?text=' + encodeURIComponent(textoWhatsApp);
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+                if (feedbackEl) {
+                    feedbackEl.classList.remove('d-none');
+                }
+                formContactoPablo.reset();
             });
         }
     });

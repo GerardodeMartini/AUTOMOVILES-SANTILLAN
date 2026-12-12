@@ -1,0 +1,13 @@
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+media/
+staticfiles/
+static/vendor/
+static/bootstrap/
+node_modules/
+.git/
+*.sqlite3
+*.log

@@ -1,15 +1,22 @@
-# Python
+# =============================================================================
+# .gitignore — Control de versiones sincronizado con .agentignore
+# =============================================================================
+
+# 1. Entornos virtuales de Python
+venv/
+.venv/
+env/
+ENV/
+
+# 2. Caché, compilados y empaquetado de Python
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.mypy_cache/
 *.so
 .Python
-env/
-venv/
-ENV/
-build/
 develop-eggs/
-dist/
 downloads/
 eggs/
 .eggs/
@@ -23,24 +30,42 @@ wheels/
 .installed.cfg
 *.egg
 
-# Django
-*.log
+# 3. Django: multimedia y estáticos recopilados / de terceros
+# (No bloquea static/css/, static/js/ ni recursos propios del proyecto)
 local_settings.py
-db.sqlite3
-db.sqlite3-journal
 media/
 staticfiles/
+static/vendor/
+static/bootstrap/
 
-# Entorno y variables
+# 4. Bases de datos locales, respaldos y logs
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
+db.sqlite3-journal
+*.db
+*.sql
+*.dump
+*.log
+logs/
+
+# 5. Dependencias frontend y artefactos de empaquetado
+node_modules/
+dist/
+build/
+
+# 6. Variables de entorno sensibles, IDEs y sistema operativo
 .env
-.venv
-
-# IDEs
-.idea/
+.env.*
+!.env.example
 .vscode/
+.idea/
 *.swp
 *.swo
+.DS_Store
+*.DS_Store
+Thumbs.db
 
-# Temporary / Scratch
+# 7. Archivos temporales / Scratch
 scratch/
 

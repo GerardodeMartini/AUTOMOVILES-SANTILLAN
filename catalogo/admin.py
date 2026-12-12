@@ -50,6 +50,7 @@ class VehiculoAdmin(admin.ModelAdmin):
         'traccion',
         'anio',
         'disponible',
+        'destacado',
     )
     search_fields = (
         'marca',

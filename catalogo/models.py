@@ -125,11 +125,21 @@ class VehiculoImagen(models.Model):
 
     def save(self, *args, **kwargs):
         # Convertir automáticamente a WebP si no ha sido convertida aún
+        nombre_original = None
         if self.imagen and not getattr(self.imagen, '_ya_convertido_webp', False):
             nombre = getattr(self.imagen, 'name', '')
-            if not nombre.lower().endswith('.webp'):
+            if nombre and not nombre.lower().endswith('.webp'):
+                nombre_original = nombre
                 self.imagen = convertir_imagen_a_webp(self.imagen)
         super().save(*args, **kwargs)
+        # Eliminar el archivo original que quedó huérfano tras la conversión a WebP
+        if nombre_original and self.imagen.name != nombre_original:
+            try:
+                storage = self.imagen.storage
+                if storage.exists(nombre_original):
+                    storage.delete(nombre_original)
+            except Exception:
+                pass
 
 
 class EntregaInstagram(models.Model):
