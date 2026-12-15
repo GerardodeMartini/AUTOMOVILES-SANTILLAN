@@ -1,0 +1,52 @@
+// ==========================================================================
+// VARIABLES Y TOKENS DE DISEÑO — AUTOMÓVILES SANTILLÁN (Stitch + Marca)
+// ==========================================================================
+
+// Paleta oficial Santillán
+$santillan-navy: #01072c;
+$santillan-navy-dark: #00041d;
+$santillan-navy-light: #060e3b;
+$santillan-navy-container: #11193c;
+$santillan-red: #e90b0f;
+$santillan-red-dark: #bc0006;
+$santillan-cyan: #72c5d6;
+$santillan-cyan-bright: #62b7ff;
+$santillan-silver: #b8bccd;
+$santillan-amber: #f59e0b;
+$santillan-amber-dark: #b45309;
+$whatsapp-green: #25d366;
+
+// Superficies y texto (Tokens Stitch)
+$surface-bg: #f7f9fb;
+$surface-card: #ffffff;
+$surface-low: #f2f4f6;
+$surface-container: #eceef0;
+$surface-high: #e6e8ea;
+$border-subtle: #e0e3e5;
+$border-strong: #cbd5e1;
+
+$text-primary: #191c1e;
+$text-dark: #0f172a;
+$text-secondary: #46464e;
+$text-muted: #64748b;
+
+// Tipografía unificada (Stitch)
+$font-heading: 'Manrope', sans-serif;
+$font-body: 'Manrope', sans-serif;
+
+// Radios y sombras
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 14px;
+$radius-xl: 16px;
+$radius-pill: 9999px;
+
+$shadow-card: 0 4px 16px rgba(15, 23, 42, 0.05);
+$shadow-card-hover: 0 14px 28px -8px rgba(1, 7, 44, 0.16);
+$shadow-navy: 0 6px 20px rgba(1, 7, 44, 0.6);
+$shadow-red: 0 4px 15px rgba(233, 11, 15, 0.5);
+
+// Transiciones
+$transition-fast: 0.2s ease;
+$transition-base: 0.25s ease;
+$transition-slow: 0.4s ease;

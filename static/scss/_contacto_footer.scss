@@ -1,0 +1,254 @@
+@use 'variables' as *;
+
+// ==========================================================================
+// CONTACTO DIRECTO CON PABLO & FOOTER SANTILLÁN
+// ==========================================================================
+.contacto-pablo-section {
+  background: $surface-card;
+  border-top: 1px solid $border-subtle;
+}
+
+.contacto-pablo-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: $surface-card;
+  border: 1px solid $border-subtle;
+  border-top: 4px solid $santillan-red;
+  border-radius: 18px;
+  box-shadow: 0 14px 34px -10px rgba($santillan-navy, 0.14);
+  padding: 2.25rem 2.5rem;
+
+  @media (max-width: 576px) {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    border: 1.5px solid $border-strong;
+    padding: 0.68rem 0.95rem;
+    font-size: 0.95rem;
+    transition: border-color $transition-fast, box-shadow $transition-fast;
+
+    &:focus {
+      border-color: $santillan-navy;
+      box-shadow: 0 0 0 0.2rem rgba($santillan-navy, 0.12);
+    }
+  }
+}
+
+.btn-enviar-pablo {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  border: none;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 0.78rem 2rem;
+  border-radius: $radius-pill;
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.32);
+  transition: transform $transition-fast, box-shadow $transition-fast, filter $transition-fast;
+
+  &:hover {
+    color: #ffffff;
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(22, 163, 74, 0.42);
+  }
+}
+
+// Footer con identidad Santillán
+footer {
+  margin-top: auto;
+  background: linear-gradient(180deg, $santillan-navy 0%, $santillan-navy-dark 100%);
+  color: $santillan-silver;
+  border-top: 3px solid $santillan-red;
+  box-shadow: 0 -4px 15px rgba($santillan-navy, 0.5);
+  position: relative;
+  padding-top: 1.25rem !important;
+  padding-bottom: 1.75rem !important;
+}
+
+.footer-nav-btn {
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  padding: 4px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba($santillan-cyan, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all $transition-base;
+
+  &:hover {
+    color: #ffffff;
+    background-color: $santillan-red;
+    border-color: $santillan-red;
+    box-shadow: $shadow-red;
+    transform: translateY(-2px);
+  }
+}
+
+.footer-round-logo {
+  height: 145px;
+  width: 145px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid rgba($santillan-cyan, 0.45);
+  background-color: $santillan-navy;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), 0 0 14px rgba($santillan-cyan, 0.25);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: scale(1.08);
+    border-color: $santillan-red;
+    box-shadow: 0 6px 20px rgba($santillan-red, 0.55);
+  }
+}
+
+.footer-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #ffffff;
+  transition: all $transition-base;
+
+  &:hover {
+    color: $santillan-cyan;
+    transform: translateY(-1px);
+  }
+}
+
+.footer-map-container {
+  width: 100%;
+  max-width: 370px;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  border: 1px solid rgba($santillan-cyan, 0.3);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  margin-left: auto;
+  margin-right: auto;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: $santillan-red;
+    box-shadow: 0 4px 18px rgba($santillan-red, 0.35);
+  }
+
+  @media (min-width: 992px) {
+    margin-left: auto;
+    margin-right: 0;
+  }
+}
+
+.footer-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba($santillan-cyan, 0.3);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all $transition-base;
+
+  &:hover {
+    color: #ffffff;
+    background-color: $whatsapp-green;
+    border-color: $whatsapp-green;
+    box-shadow: 0 4px 14px rgba($whatsapp-green, 0.45);
+    transform: translateY(-2px);
+
+    i {
+      color: #ffffff !important;
+    }
+  }
+}
+
+.footer-hours-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba($santillan-cyan, 0.28);
+  border-radius: $radius-md;
+  padding: 10px 14px;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: $santillan-silver;
+  text-align: left;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.footer-hours-title {
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-hours-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 2px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.footer-hours-day {
+  color: $santillan-silver;
+  font-weight: 600;
+}
+
+.footer-hours-time {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.footer-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 1rem;
+  transition: all $transition-base;
+  text-decoration: none;
+  border: 1px solid rgba($santillan-cyan, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+
+  &.facebook:hover {
+    background-color: #1877f2;
+    border-color: #1877f2;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(24, 119, 242, 0.5);
+  }
+
+  &.instagram:hover {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    border-color: transparent;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(214, 36, 159, 0.5);
+  }
+
+  &:hover i {
+    color: #ffffff !important;
+  }
+}

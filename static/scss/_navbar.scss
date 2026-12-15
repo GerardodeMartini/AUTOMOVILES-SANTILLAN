@@ -1,0 +1,166 @@
+@use 'variables' as *;
+
+// ==========================================================================
+// NAVBAR FIJO SANTILLÁN
+// ==========================================================================
+.navbar-santillan {
+  background: $santillan-navy;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 16px rgba(1, 7, 44, 0.35);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  transition: all 0.3s ease;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  font-size: 1.35rem;
+  color: #ffffff !important;
+  display: flex;
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-left: 55px;
+
+  img.brand-logo-img {
+    height: 82px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.4));
+    transition: transform $transition-base;
+  }
+
+  &:hover img.brand-logo-img {
+    transform: scale(1.03);
+  }
+
+  .brand-badge {
+    background: linear-gradient(135deg, $santillan-red 0%, #b91c1c 100%);
+    padding: 4px 9px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  @media (max-width: 992px) {
+    margin-left: 20px;
+
+    img.brand-logo-img {
+      height: 68px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    margin-left: 10px;
+
+    img.brand-logo-img {
+      height: 56px;
+    }
+  }
+}
+
+// Enlaces de Menú Principal (Inicio, Catálogo, Contacto)
+.nav-link-santillan {
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 8px 14px !important;
+  border-radius: 20px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all $transition-base;
+  background: transparent;
+
+  i {
+    color: $santillan-cyan;
+    transition: color $transition-base;
+  }
+
+  &:hover {
+    color: #ffffff !important;
+    background-color: rgba($santillan-red, 0.25);
+    box-shadow: 0 0 14px rgba($santillan-red, 0.4);
+    transform: translateY(-1px);
+
+    i {
+      color: #ffffff;
+    }
+  }
+}
+
+// Botones de contacto y vendedores
+.phone-contact-item {
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba($santillan-cyan, 0.3);
+  backdrop-filter: blur(6px);
+  transition: all $transition-base ease-in-out;
+
+  i.bi-telephone-fill {
+    color: $santillan-cyan !important;
+  }
+
+  i.bi-whatsapp {
+    color: $whatsapp-green !important;
+  }
+
+  &:hover {
+    color: #ffffff;
+    background-color: $santillan-red;
+    border-color: $santillan-red;
+    box-shadow: $shadow-red;
+    transform: translateY(-2px);
+
+    i.bi-telephone-fill,
+    i.bi-whatsapp {
+      color: #ffffff !important;
+    }
+  }
+}
+
+.btn-panel-config {
+  border: 1px solid rgba($santillan-red, 0.6);
+  color: #ffffff;
+  background: rgba($santillan-red, 0.12);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: all $transition-base;
+
+  &:hover {
+    background-color: $santillan-red;
+    border-color: $santillan-red;
+    box-shadow: 0 4px 15px rgba($santillan-red, 0.55);
+    transform: translateY(-2px) rotate(45deg);
+
+    i {
+      color: #ffffff !important;
+    }
+  }
+}

@@ -1,0 +1,139 @@
+@use 'variables' as *;
+
+// ==========================================================================
+// HERO PORTADA FULL-WIDTH & BARRA DE FILTROS ADJUNTA
+// ==========================================================================
+.hero-portada-fullwidth {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100dvh - var(--nav-height));
+  background: $santillan-navy url("../img/portada.webp") center center / cover no-repeat;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  .hero-portada-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba($santillan-navy, 0.95) 0%,
+      rgba($santillan-navy, 0.88) 42%,
+      rgba($santillan-navy, 0.5) 75%,
+      rgba($santillan-navy, 0.22) 100%
+    );
+    min-height: calc(100vh - var(--nav-height));
+    min-height: calc(100dvh - var(--nav-height));
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1;
+
+    @media (max-width: 991px) {
+      background: linear-gradient(
+        180deg,
+        rgba($santillan-navy, 0.95) 0%,
+        rgba($santillan-navy, 0.84) 100%
+      );
+    }
+  }
+}
+
+.badge-hero-garantia {
+  background-color: rgba($santillan-red, 0.2);
+  border: 1px solid rgba($santillan-red, 0.55);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-display-title {
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.hero-subcopy {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  max-width: 540px;
+}
+
+.btn-santillan-primary {
+  background-color: $santillan-red;
+  border: 1px solid $santillan-red;
+  color: #ffffff;
+  border-radius: $radius-sm;
+  box-shadow: 0 6px 18px rgba($santillan-red, 0.35);
+  transition: transform $transition-fast, box-shadow $transition-fast, background-color $transition-fast;
+
+  &:hover {
+    background-color: $santillan-red-dark;
+    border-color: $santillan-red-dark;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba($santillan-red, 0.45);
+  }
+}
+
+.btn-santillan-glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  border-radius: $radius-sm;
+  backdrop-filter: blur(8px);
+  transition: background-color $transition-fast, border-color $transition-fast, transform $transition-fast;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+}
+
+.hero-stock-card {
+  background: rgba($santillan-navy-container, 0.76);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba($santillan-cyan, 0.35);
+  border-radius: $radius-xl;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.hero-stock-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba($santillan-cyan, 0.14);
+  border: 1px solid rgba($santillan-cyan, 0.35);
+  color: $santillan-cyan;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.filter-bar-attached {
+  width: 100%;
+  margin-top: 0 !important;
+  background-color: $surface-card;
+  border-top: 3px solid $santillan-red;
+  border-bottom: 1px solid $border-subtle;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  padding: 0.85rem 0;
+  position: relative;
+  z-index: 5;
+}

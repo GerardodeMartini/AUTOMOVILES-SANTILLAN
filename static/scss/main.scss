@@ -1,0 +1,13 @@
+// ==========================================================================
+// ENTRYPOINT SCSS — AUTOMÓVILES SANTILLÁN
+// Compilar con: npx sass static/scss/main.scss static/css/main.css --style=compressed
+// ==========================================================================
+@use 'variables';
+@use 'base';
+@use 'navbar';
+@use 'hero';
+@use 'destacados';
+@use 'marcas';
+@use 'catalogo';
+@use 'instagram';
+@use 'contacto_footer';

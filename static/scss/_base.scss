@@ -1,0 +1,110 @@
+@use 'variables' as *;
+
+// ==========================================================================
+// BASE & TOKENS CSS
+// ==========================================================================
+:root {
+  --santillan-navy: #{$santillan-navy};
+  --santillan-navy-dark: #{$santillan-navy-dark};
+  --santillan-navy-light: #{$santillan-navy-light};
+  --santillan-red: #{$santillan-red};
+  --santillan-cyan: #{$santillan-cyan};
+  --santillan-cyan-bright: #{$santillan-cyan-bright};
+  --santillan-silver: #{$santillan-silver};
+  --primary-color: #{$santillan-navy};
+  --accent-color: #{$santillan-red};
+  --surface-bg: #{$surface-bg};
+  --nav-height: 94px;
+  --bs-font-sans-serif: #{$font-body};
+  --bs-body-font-family: #{$font-body};
+}
+
+@media (max-width: 992px) {
+  :root {
+    --nav-height: 80px;
+  }
+}
+
+@media (max-width: 576px) {
+  :root {
+    --nav-height: 68px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-body;
+  background-color: $surface-bg;
+  color: $text-primary;
+  padding-top: var(--nav-height);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-font,
+.btn, .form-control, .badge, .card, input, textarea, select, button {
+  font-family: $font-body;
+}
+
+h1, h2, h3, h4, h5, .brand-font {
+  letter-spacing: -0.02em;
+}
+
+.hover-lift {
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-card-hover !important;
+  }
+}
+
+// Botones sociales generales
+.social-btn-fb,
+.social-btn-ig {
+  transition: all $transition-base;
+
+  &:hover {
+    transform: translateY(-2px);
+    color: #ffffff !important;
+  }
+}
+
+.social-btn-fb:hover {
+  box-shadow: 0 6px 18px rgba(24, 119, 242, 0.5) !important;
+}
+
+.social-btn-ig:hover {
+  box-shadow: 0 6px 18px rgba(214, 36, 159, 0.5) !important;
+}
+
+.social-icon-raw {
+  transition: transform $transition-fast, opacity $transition-fast;
+  line-height: 1;
+
+  &:hover {
+    transform: scale(1.22);
+    opacity: 0.85;
+  }
+}
+
+// Frase de Agradecimiento: exactamente dos renglones estirados en desktop
+.frase-confianza {
+  font-size: clamp(0.92rem, 1.12vw, 1.06rem);
+  line-height: 1.65;
+  max-width: 1280px;
+  margin: 0 auto;
+
+  @media (min-width: 992px) {
+    .frase-linea-1,
+    .frase-linea-2 {
+      display: block;
+      white-space: nowrap;
+    }
+  }
+}

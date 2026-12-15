@@ -1,0 +1,84 @@
+@use 'variables' as *;
+
+// ==========================================================================
+// MARCAS LÍDERES — Carrusel Infinito Derecha a Izquierda (Gris -> Color)
+// ==========================================================================
+.brands-marquee-section {
+  background: $surface-card;
+  border-bottom: 1px solid $border-subtle;
+  overflow: hidden;
+  position: relative;
+}
+
+.brands-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 0.65rem 0 0.85rem;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 7%, #000000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000000 7%, #000000 93%, transparent 100%);
+}
+
+.brands-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: brandsScrollRTL 34s linear infinite;
+  will-change: transform;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+.brands-marquee-set {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@keyframes brandsScrollRTL {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.brand-marquee-card {
+  --brand-color: #{$santillan-navy};
+  --brand-glow: rgba(1, 7, 44, 0.18);
+  width: 172px;
+  height: 86px;
+  background: $surface-bg;
+  border: 1.5px solid $border-subtle;
+  border-radius: $radius-lg;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  text-decoration: none;
+  flex-shrink: 0;
+  filter: grayscale(100%) contrast(0.88);
+  opacity: 0.56;
+  transition: filter 0.28s ease, opacity 0.28s ease, transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+
+  img.brand-marquee-img {
+    max-width: 130px;
+    max-height: 54px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  &:hover,
+  &:focus-visible {
+    filter: grayscale(0%) contrast(1);
+    opacity: 1;
+    background: $surface-card;
+    border-color: var(--brand-color);
+    box-shadow: 0 10px 24px -6px var(--brand-glow);
+    transform: translateY(-3px) scale(1.04);
+  }
+}
