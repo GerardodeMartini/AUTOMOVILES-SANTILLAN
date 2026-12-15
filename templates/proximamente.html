@@ -22,7 +22,36 @@
             flex-direction: column;
         }
         .prox-hero {
-            padding: 3rem 0 2rem;
+            padding: 3.5rem 0;
+        }
+        .prox-wa-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            background: rgba(22, 163, 74, 0.22);
+            border: 1px solid rgba(37, 211, 102, 0.65);
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+        .prox-wa-pill i {
+            color: #4ade80;
+            font-size: 1rem;
+            transition: color 0.25s ease;
+        }
+        .prox-wa-pill:hover {
+            background: #16a34a;
+            border-color: #25d366;
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(22, 163, 74, 0.45);
+            transform: translateY(-2px);
+        }
+        .prox-wa-pill:hover i {
+            color: #ffffff;
         }
         .prox-logo {
             height: 112px;
@@ -83,16 +112,16 @@
                         Estamos renovando nuestro sitio web
                     </h1>
 
-                    <p class="text-white-50 mb-4" style="font-size: 1.02rem; line-height: 1.6; max-width: 520px; margin-inline: auto;">
+                    <p class="text-white-50 mb-4 mx-auto mx-lg-0" style="font-size: 1.02rem; line-height: 1.65; max-width: 540px; text-align: justify;">
                         Muy pronto vas a poder explorar todo nuestro catálogo actualizado en línea. Mientras tanto, seguimos atendiendo con normalidad en nuestra agencia de <strong>Quemú Quemú, La Pampa</strong> y por WhatsApp.
                     </p>
 
-                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 mb-3">
-                        <a href="https://wa.me/5492302518898?text=Hola%20Pablo,%20quisiera%20consultar%20por%20un%20veh%C3%ADculo" target="_blank" class="phone-contact-item">
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2">
+                        <a href="https://wa.me/5492302518898?text=Hola%20Pablo,%20quisiera%20consultar%20por%20un%20veh%C3%ADculo" target="_blank" class="prox-wa-pill">
                             <i class="bi bi-whatsapp"></i>
                             <span>Pablo · +54 9 2302 51-8898</span>
                         </a>
-                        <a href="https://wa.me/5492302305833?text=Hola%20Nacho,%20quisiera%20consultar%20por%20un%20veh%C3%ADculo" target="_blank" class="phone-contact-item">
+                        <a href="https://wa.me/5492302305833?text=Hola%20Nacho,%20quisiera%20consultar%20por%20un%20veh%C3%ADculo" target="_blank" class="prox-wa-pill">
                             <i class="bi bi-whatsapp"></i>
                             <span>Nacho · +54 9 2302 30-5833</span>
                         </a>
@@ -149,25 +178,15 @@
     <footer class="py-4 mt-auto">
         <div class="container">
             <div class="row align-items-center g-4">
-                <div class="col-lg-4 col-md-6 text-center text-md-start">
-                    <div class="d-flex flex-column gap-2 align-items-center align-items-md-start">
-                        <div class="d-flex flex-wrap gap-2">
-                            <a href="https://wa.me/5492302518898" target="_blank" class="footer-wa-btn">
-                                <i class="bi bi-whatsapp" style="color: #25d366;"></i> Pablo
-                            </a>
-                            <a href="https://wa.me/5492302305833" target="_blank" class="footer-wa-btn">
-                                <i class="bi bi-whatsapp" style="color: #25d366;"></i> Nacho
-                            </a>
-                        </div>
-                        <div class="d-inline-flex align-items-center gap-2 pt-1">
-                            <span class="fw-semibold text-uppercase" style="color: #b8bccd; font-size: 0.72rem;">Seguinos:</span>
-                            <a href="https://www.facebook.com/autossantillan/" target="_blank" rel="noopener noreferrer" class="social-icon-raw text-decoration-none" style="color: #1877f2; font-size: 1.2rem;">
-                                <i class="bi bi-facebook"></i>
-                            </a>
-                            <a href="https://www.instagram.com/automovilessantillan/" target="_blank" rel="noopener noreferrer" class="social-icon-raw text-decoration-none" style="color: #e1306c; font-size: 1.2rem;">
-                                <i class="bi bi-instagram"></i>
-                            </a>
-                        </div>
+                <div class="col-lg-4 col-md-6 text-center text-lg-start">
+                    <div class="d-inline-flex align-items-center gap-2">
+                        <span class="fw-semibold text-uppercase" style="color: #b8bccd; font-size: 0.75rem; letter-spacing: 0.5px;">Seguinos en nuestras redes:</span>
+                        <a href="https://www.facebook.com/autossantillan/" target="_blank" rel="noopener noreferrer" class="social-icon-raw text-decoration-none" style="color: #1877f2; font-size: 1.3rem;">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/automovilessantillan/" target="_blank" rel="noopener noreferrer" class="social-icon-raw text-decoration-none" style="color: #e1306c; font-size: 1.3rem;">
+                            <i class="bi bi-instagram"></i>
+                        </a>
                     </div>
                 </div>
 
