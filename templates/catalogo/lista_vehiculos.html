@@ -323,7 +323,7 @@
         <!-- Encabezado: Título a la izquierda, Buscador a la derecha (Stitch) -->
         <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
             <div>
-                <span class="section-eyebrow">STOCK ACTUALIZADO</span>
+                <span class="section-eyebrow">Stock en Quemú Quemú</span>
                 <h2 class="stitch-section-title mb-0">Catálogo Completo</h2>
             </div>
 
@@ -348,12 +348,11 @@
         <div class="d-none d-md-flex flex-wrap gap-2 mb-3">
             <a href="{% url 'catalogo:lista_vehiculos' %}{% if busqueda %}?q={{ busqueda|urlencode }}{% endif %}#catalogo"
                class="catalogo-pill {% if not categoria_seleccionada %}active{% endif %}">
-                Todos
+                Todas
             </a>
 
             <a href="{% url 'catalogo:lista_vehiculos' %}?categoria=destacados{% if busqueda %}&q={{ busqueda|urlencode }}{% endif %}#catalogo"
                class="catalogo-pill {% if es_destacados %}active{% endif %}">
-                <span class="material-symbols-outlined" style="font-size: 16px;">star</span>
                 <span>Destacados</span>
                 {% if total_destacados > 0 %}
                     <span class="pill-count">{{ total_destacados }}</span>
