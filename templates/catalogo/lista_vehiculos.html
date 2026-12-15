@@ -11,31 +11,31 @@
     <div class="hero-portada-overlay d-flex flex-column justify-content-center">
         <div class="container py-4 py-lg-5">
             <div class="row align-items-center">
-                <div class="col-lg-7 col-xl-7">
-                    <span class="badge-hero-garantia mb-3">
-                        <i class="bi bi-shield-check text-info"></i>
-                        <span>Concesionaria Multimarca · Quemú Quemú, La Pampa</span>
+                <div class="col-lg-8">
+                    <span class="badge-hero-stitch mb-3">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">verified</span>
+                        <span>Concesionaria multimarca · Bartolomé Mitre 86</span>
                     </span>
                     <h1 class="hero-display-title fw-bold text-white mb-3">
-                        Tu próximo vehículo te espera en Quemú Quemú
+                        Tu próximo vehículo, con el respaldo de Quemú Quemú
                     </h1>
-                    <p class="hero-subcopy mb-4">
-                        Vehículos seleccionados 0km y usados garantizados. Financiación a medida, toma de usados y asesoramiento transparente.
+                    <p class="hero-subcopy mb-4" style="color: #b8bccd;">
+                        Unidades seleccionadas 0 km y usados certificados. Atención personalizada de Pablo y Nacho, financiación a medida y toma de tu usado.
                     </p>
                     <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
                         <a href="#catalogo" class="btn btn-santillan-primary px-4 py-2 fw-bold d-inline-flex align-items-center gap-2">
                             <span>Ver Catálogo</span>
-                            <i class="bi bi-arrow-right"></i>
+                            <span class="material-symbols-outlined" style="font-size: 18px;">arrow_downward</span>
                         </a>
-                        <a href="#contacto-directo" class="btn btn-santillan-glass px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
-                            <i class="bi bi-geo-alt"></i>
-                            <span>Visitar Agencia</span>
+                        <a href="#contacto-directo" class="btn btn-santillan-navy-elevated px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">support_agent</span>
+                            <span>Hablar con un asesor</span>
                         </a>
                     </div>
 
                     <!-- Ventas & Asesoramiento debajo de Ver Catálogo -->
                     <div class="d-flex flex-wrap align-items-center gap-2 pt-1">
-                        <span class="small fw-semibold text-white-50 text-uppercase d-inline-flex align-items-center me-1" style="letter-spacing: 0.6px; font-size: 0.78rem;">
+                        <span class="small fw-semibold text-uppercase d-inline-flex align-items-center me-1" style="letter-spacing: 0.6px; font-size: 0.78rem; color: #b8bccd;">
                             <i class="bi bi-headset me-2 text-info fs-6"></i> Ventas & Asesoramiento:
                         </span>
                         <a href="https://wa.me/5492302518898?text=Hola%20Pablo,%20quisiera%20consultar%20por%20un%20veh%C3%ADculo" target="_blank" class="btn btn-sm btn-outline-light px-3 py-1 fw-semibold rounded-pill" title="WhatsApp Pablo: +54 9 2302 51-8898">
@@ -46,37 +46,23 @@
                         </a>
                     </div>
                 </div>
-                <div class="col-lg-5 col-xl-5 mt-4 mt-lg-0 d-flex justify-content-lg-end">
-                    <div class="hero-stock-card p-4 text-start w-100" style="max-width: 420px;">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div>
-                                <span class="text-info small text-uppercase fw-bold d-block" style="letter-spacing: 0.8px; font-size: 0.72rem;">Stock Disponible</span>
-                                <span class="fs-2 fw-bold text-white lh-1 mt-1 d-block">+{{ total_vehiculos }} Vehículos</span>
-                            </div>
-                            <span class="hero-stock-icon">
-                                <i class="bi bi-car-front-fill"></i>
-                            </span>
+                <div class="col-lg-4 mt-4 mt-lg-0 d-flex justify-content-lg-end">
+                    <div class="hero-stock-card-white p-4 text-start w-100" style="max-width: 310px;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold small" style="color: #e90b0f; font-family: 'Montserrat', sans-serif; font-size: 0.78rem;">Stock actualizado</span>
+                            <span class="material-symbols-outlined" style="color: #01072c; font-size: 22px;">inventory_2</span>
                         </div>
-                        <div class="row g-3 pt-2 border-top border-light border-opacity-10">
-                            <div class="col-6">
-                                <div class="d-flex align-items-start gap-2">
-                                    <i class="bi bi-credit-card text-info mt-1"></i>
-                                    <div>
-                                        <div class="text-white fw-semibold" style="font-size: 0.8rem;">Financiación a Medida</div>
-                                        <div class="text-white-50" style="font-size: 0.72rem;">Cuotas fijas y créditos</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="d-flex align-items-start gap-2">
-                                    <i class="bi bi-patch-check text-info mt-1"></i>
-                                    <div>
-                                        <div class="text-white fw-semibold" style="font-size: 0.8rem;">Garantía Real</div>
-                                        <div class="text-white-50" style="font-size: 0.72rem;">Unidades verificadas</div>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="d-flex align-items-baseline gap-2 mb-2">
+                            <span class="fw-bold lh-1" style="color: #01072c; font-size: 2.75rem; font-family: 'Montserrat', sans-serif; font-variant-numeric: tabular-nums;">{{ total_vehiculos }}</span>
+                            <span class="fw-bold small" style="color: #505F76; font-family: 'Montserrat', sans-serif;">Vehículos Disponibles</span>
                         </div>
+                        <p class="small mb-3" style="color: #505F76;">
+                            Pick ups, sedanes, hatchbacks y utilitarios listos para transferir hoy.
+                        </p>
+                        <a href="#autos-destacados" class="text-decoration-none fw-semibold small d-inline-flex align-items-center gap-1" style="color: #01072c; font-family: 'Montserrat', sans-serif;">
+                            <span>Explorar destacados</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </a>
                     </div>
                 </div>
             </div>

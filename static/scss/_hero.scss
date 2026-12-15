@@ -105,12 +105,41 @@
   }
 }
 
-.hero-stock-card {
-  background: rgba($santillan-navy-container, 0.76);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba($santillan-cyan, 0.35);
-  border-radius: $radius-xl;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+.badge-hero-stitch {
+  background-color: $santillan-navy-light;
+  border: 1px solid rgba($santillan-cyan, 0.4);
+  color: $santillan-cyan;
+  font-family: $font-heading;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+  padding: 6px 14px;
+  border-radius: $radius-pill;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-santillan-navy-elevated {
+  background-color: $santillan-navy-light;
+  border: 1px solid rgba($santillan-silver, 0.4);
+  color: #ffffff;
+  border-radius: $radius-sm;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  &:hover {
+    border-color: $santillan-cyan;
+    background-color: $santillan-navy-light;
+    color: #ffffff;
+  }
+}
+
+.hero-stock-card-white {
+  background: $surface-card;
+  color: $text-primary;
+  border: 1px solid $border-subtle;
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(1, 7, 44, 0.25);
 }
 
 .hero-stock-icon {
