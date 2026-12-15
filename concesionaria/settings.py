@@ -52,6 +52,9 @@ else:
     DEBUG = os.getenv('DEBUG', 'True').lower() in ('true', '1')
     ALLOWED_HOSTS = [h.strip() for h in os.getenv('ALLOWED_HOSTS', '*').split(',') if h.strip()]
 
+# Modo Próximamente (stand-by): poner PROXIMAMENTE_MODE=True en Coolify
+PROXIMAMENTE_MODE = os.getenv('PROXIMAMENTE_MODE', 'False').lower() in ('true', '1', 'yes')
+
 # CSRF Trusted Origins (requerido para despliegues con dominio o HTTPS en Coolify)
 csrf_env = os.getenv('CSRF_TRUSTED_ORIGINS', '')
 if csrf_env:
@@ -76,6 +79,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    'concesionaria.middleware.ProximamenteMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',

@@ -1,0 +1,243 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Próximamente | Automóviles Santillán</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=5">
+    <style>
+        body.proximamente-body {
+            padding-top: 0;
+            background: linear-gradient(160deg, #01072c 0%, #060e3b 55%, #00041d 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .prox-hero {
+            padding: 3rem 0 2rem;
+        }
+        .prox-logo {
+            max-height: 92px;
+            width: auto;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+        }
+        .prox-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(233, 11, 15, 0.18);
+            border: 1px solid rgba(233, 11, 15, 0.55);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 9999px;
+        }
+        .prox-card {
+            background: #ffffff;
+            color: #191c1e;
+            border-radius: 16px;
+            border: 1px solid rgba(224, 227, 229, 0.9);
+            border-top: 4px solid #e90b0f;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            padding: 2rem;
+        }
+        @media (max-width: 576px) {
+            .prox-card {
+                padding: 1.5rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body class="proximamente-body">
+
+    <main class="flex-grow-1 d-flex align-items-center prox-hero">
+        <div class="container">
+            <div class="row align-items-center g-4 g-lg-5">
+                <!-- Columna Izquierda: Logo + Próximamente + Contacto directo -->
+                <div class="col-lg-6 text-center text-lg-start">
+                    <img src="{% static 'img/logo.png' %}" alt="Automóviles Santillán" class="prox-logo mb-4">
+
+                    <div class="mb-3">
+                        <span class="prox-badge">
+                            <i class="bi bi-stars text-info"></i>
+                            <span>Próximamente</span>
+                        </span>
+                    </div>
+
+                    <h1 class="fw-bold text-white mb-3" style="font-size: clamp(1.9rem, 3.5vw, 2.85rem); line-height: 1.15;">
+                        Estamos renovando nuestro sitio web
+                    </h1>
+
+                    <p class="text-white-50 mb-4" style="font-size: 1.02rem; line-height: 1.6; max-width: 520px; margin-inline: auto;">
+                        Muy pronto vas a poder explorar todo nuestro catálogo actualizado en línea. Mientras tanto, seguimos atendiendo con normalidad en nuestra agencia de <strong>Quemú Quemú, La Pampa</strong> y por WhatsApp.
+                    </p>
+
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 mb-3">
+                        <a href="https://wa.me/5492302518898?text=Hola%20Pablo,%20quisiera%20consultar%20por%20un%20veh%C3%ADculo" target="_blank" class="phone-contact-item">
+                            <i class="bi bi-whatsapp"></i>
+                            <span>Pablo · +54 9 2302 51-8898</span>
+                        </a>
+                        <a href="https://wa.me/5492302305833?text=Hola%20Nacho,%20quisiera%20consultar%20por%20un%20veh%C3%ADculo" target="_blank" class="phone-contact-item">
+                            <i class="bi bi-whatsapp"></i>
+                            <span>Nacho · +54 9 2302 30-5833</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario de Contacto -->
+                <div class="col-lg-6">
+                    <div class="prox-card">
+                        <span class="section-eyebrow">ASESORAMIENTO DIRECTO</span>
+                        <h2 class="fw-bold h4 mb-1" style="color: #11193c;">Envianos tu consulta</h2>
+                        <p class="text-secondary small mb-3">
+                            Completá tus datos y escribinos directo por WhatsApp.
+                        </p>
+
+                        <form id="formProximamente" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="proxNombre" class="form-label fw-semibold small mb-1">
+                                        <i class="bi bi-person-fill text-danger me-1"></i>Nombre y apellido
+                                    </label>
+                                    <input type="text" class="form-control" id="proxNombre" placeholder="Ej: Juan Pérez" required>
+                                    <div class="invalid-feedback">Ingresá tu nombre y apellido.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="proxTelefono" class="form-label fw-semibold small mb-1">
+                                        <i class="bi bi-telephone-fill text-danger me-1"></i>Teléfono o celular
+                                    </label>
+                                    <input type="tel" class="form-control" id="proxTelefono" placeholder="Ej: 2302 518898" required>
+                                    <div class="invalid-feedback">Ingresá un teléfono de contacto.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="proxMensaje" class="form-label fw-semibold small mb-1">
+                                        <i class="bi bi-chat-dots-fill text-danger me-1"></i>Mensaje
+                                    </label>
+                                    <textarea class="form-control" id="proxMensaje" rows="3" placeholder="Contanos qué vehículo estás buscando o tu consulta..." required></textarea>
+                                    <div class="invalid-feedback">Escribí tu mensaje.</div>
+                                </div>
+                                <div class="col-12 pt-1">
+                                    <button type="submit" class="btn btn-enviar-pablo w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                                        <i class="bi bi-whatsapp fs-5"></i>
+                                        <span>Enviar por WhatsApp</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer con datos completos -->
+    <footer class="py-4 mt-auto">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-2 col-md-4 text-center text-md-start">
+                    <img src="{% static 'img/logo_redondo.png' %}" alt="Automóviles Santillán" class="footer-round-logo" style="width: 110px; height: 110px;">
+                </div>
+
+                <div class="col-lg-3 col-md-8 text-center text-md-start">
+                    <div class="d-flex flex-column gap-2 align-items-center align-items-md-start">
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="https://wa.me/5492302518898" target="_blank" class="footer-wa-btn">
+                                <i class="bi bi-whatsapp" style="color: #25d366;"></i> Pablo
+                            </a>
+                            <a href="https://wa.me/5492302305833" target="_blank" class="footer-wa-btn">
+                                <i class="bi bi-whatsapp" style="color: #25d366;"></i> Nacho
+                            </a>
+                        </div>
+                        <div class="d-inline-flex align-items-center gap-2 pt-1">
+                            <span class="fw-semibold text-uppercase" style="color: #b8bccd; font-size: 0.72rem;">Seguinos:</span>
+                            <a href="https://www.facebook.com/autossantillan/" target="_blank" rel="noopener noreferrer" class="social-icon-raw text-decoration-none" style="color: #1877f2; font-size: 1.2rem;">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="https://www.instagram.com/automovilessantillan/" target="_blank" rel="noopener noreferrer" class="social-icon-raw text-decoration-none" style="color: #e1306c; font-size: 1.2rem;">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 d-flex justify-content-center">
+                    <div class="footer-hours-box">
+                        <div class="footer-hours-title">
+                            <i class="bi bi-clock-fill" style="color: #72c5d6;"></i>
+                            <span>Horarios de atención</span>
+                        </div>
+                        <div class="footer-hours-row">
+                            <span class="footer-hours-day">Lun a Vie:</span>
+                            <span class="footer-hours-time">8:00–12:30 · 16:00–20:00</span>
+                        </div>
+                        <div class="footer-hours-row">
+                            <span class="footer-hours-day">Sábados:</span>
+                            <span class="footer-hours-time">8:30–12:15</span>
+                        </div>
+                        <div class="footer-hours-row">
+                            <span class="footer-hours-day">Dom y feriados:</span>
+                            <span class="fw-bold" style="color: #ff6b6b;">Cerrado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 text-center text-lg-end">
+                    <div class="d-inline-block w-100" style="max-width: 340px;">
+                        <div class="footer-map-container mb-2">
+                            <iframe
+                                src="https://maps.google.com/maps?q=Bartolom%C3%A9+Mitre+86,+Quem%C3%BA+Quem%C3%BA,+La+Pampa,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                width="100%"
+                                height="90"
+                                style="border:0; display:block;"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="Ubicación Automóviles Santillán">
+                            </iframe>
+                        </div>
+                        <a href="https://www.google.com/search?q=autom%C3%B2viles+santill%C3%A0n+direcci%C3%B3n&ludocid=511509971679966133"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="footer-map-link text-decoration-none d-inline-flex align-items-center justify-content-center justify-content-lg-end w-100"
+                           style="font-size: 0.76rem;">
+                            <i class="bi bi-geo-alt-fill text-danger"></i>
+                            <span class="fw-semibold text-white">Bartolomé Mitre 86, Quemú Quemú</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-3" style="border: none; border-top: 1px solid rgba(114, 197, 214, 0.2); opacity: 1;">
+            <div class="text-center" style="font-size: 0.75rem; color: #b8bccd;">
+                Automóviles Santillán © {% now "Y" %} Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('formProximamente').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!this.checkValidity()) {
+                this.classList.add('was-validated');
+                return;
+            }
+            const nombre = document.getElementById('proxNombre').value.trim();
+            const telefono = document.getElementById('proxTelefono').value.trim();
+            const mensaje = document.getElementById('proxMensaje').value.trim();
+            const texto = `Hola Pablo, te contacto desde la web de Automóviles Santillán.\nNombre: ${nombre}\nTeléfono: ${telefono}\nConsulta: ${mensaje}`;
+            window.open('https://wa.me/5492302518898?text=' + encodeURIComponent(texto), '_blank');
+        });
+    </script>
+</body>
+</html>
