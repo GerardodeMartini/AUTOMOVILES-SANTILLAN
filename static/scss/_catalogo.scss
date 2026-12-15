@@ -6,19 +6,18 @@
 .section-eyebrow {
   display: block;
   font-family: $font-heading;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #378f9f;
+  letter-spacing: 0.04em;
+  color: $santillan-red;
   margin-bottom: 4px;
 }
 
 .stitch-section-title {
-  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
   font-weight: 700;
-  color: $santillan-navy-container;
-  letter-spacing: -0.015em;
+  color: $text-primary;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
@@ -61,8 +60,8 @@
 .stitch-card-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  background: $surface-container;
+  height: 212px;
+  background: $surface-muted;
   overflow: hidden;
 
   img {
@@ -72,6 +71,77 @@
     object-position: center;
     transition: transform 0.5s ease;
     display: block;
+  }
+}
+
+.stitch-badge-gold {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+  background: $gold-surface;
+  color: $on-gold-surface;
+  border: 1px solid $santillan-amber;
+  font-family: $font-heading;
+  font-size: 0.72rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.stitch-badge-cat {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+  background: rgba($santillan-navy, 0.9);
+  color: #ffffff;
+  font-family: $font-heading;
+  font-size: 0.72rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.stitch-card-eyebrow {
+  font-family: $font-heading;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: $santillan-red;
+  font-variant-numeric: tabular-nums;
+}
+
+.stitch-card-price {
+  font-family: $font-heading;
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: $santillan-navy;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0;
+}
+
+.stitch-card-specs-line {
+  font-size: 0.82rem;
+  color: $text-secondary;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0;
+}
+
+.btn-stitch-catalog {
+  width: 100%;
+  background: $santillan-navy;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: $font-heading;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: $santillan-red;
+    color: #ffffff;
   }
 }
 

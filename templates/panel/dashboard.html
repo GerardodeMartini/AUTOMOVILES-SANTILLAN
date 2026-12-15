@@ -108,6 +108,30 @@
         font-size: 0.70rem;
         padding: 3px 7px;
     }
+    .stat-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        transition: box-shadow 0.2s ease;
+    }
+    .stat-card:hover {
+        box-shadow: 0 6px 18px rgba(11, 28, 48, 0.06);
+    }
+    .stat-card-gold {
+        background: #fffbeb;
+        border: 1px solid #f59e0b;
+        color: #653E00;
+    }
+    .stat-icon-box {
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        background: #EAF1FF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
     .btn-toggle-panel {
         font-size: 0.73rem;
         padding: 3px 10px;
@@ -118,78 +142,81 @@
 
 {% block content %}
 
-<!-- ENCABEZADO Y ACCIONES PRINCIPALES -->
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+<!-- ENCABEZADO Y ACCIONES PRINCIPALES (Stitch) -->
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
     <div>
-        <h2 class="fw-bold mb-1">Catálogo de Vehículos</h2>
-        <p class="text-muted small mb-0">Administra todas las unidades, edita sus datos técnicos o carga nuevos autos con fotos.</p>
+        <span class="d-inline-flex align-items-center gap-1 fw-semibold small mb-1" style="color: #BA1A1A; font-size: 0.78rem;">
+            <i class="bi bi-shield-check"></i> Sesión activa · Administrador
+        </span>
+        <h2 class="fw-bold mb-1" style="color: #0B1C30;">Panel Administrativo</h2>
+        <p class="small mb-0" style="color: #505F76;">Gestión de stock multimarca, unidades destacadas, galería WebP y entregas de Instagram.</p>
     </div>
     <div class="d-flex flex-wrap gap-2">
-        <a href="{% url 'catalogo:panel_vehiculo_crear' %}" class="btn btn-danger btn-lg fw-bold d-inline-flex align-items-center gap-2 shadow-sm">
-            <i class="bi bi-plus-circle-fill fs-5"></i>
-            <span>Cargar Nuevo Vehículo</span>
+        <a href="{% url 'catalogo:panel_vehiculo_crear' %}" class="btn fw-semibold text-white d-inline-flex align-items-center gap-2 px-3 py-2 shadow-sm" style="background: #e90b0f; border-radius: 8px;">
+            <i class="bi bi-plus-circle-fill"></i>
+            <span>Nuevo Vehículo</span>
         </a>
-        <button type="button" class="btn btn-lg fw-bold text-white d-inline-flex align-items-center gap-2 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalAgregarInstagram" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border: none;">
-            <i class="bi bi-instagram fs-5"></i>
+        <button type="button" class="btn fw-semibold text-white d-inline-flex align-items-center gap-2 px-3 py-2 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalAgregarInstagram" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border: none; border-radius: 8px;">
+            <i class="bi bi-instagram"></i>
             <span>Agregar Post de Instagram</span>
         </button>
     </div>
 </div>
 
-<!-- TARJETAS DE ESTADÍSTICAS RÁPIDAS -->
+<!-- TARJETAS DE ESTADÍSTICAS RÁPIDAS (Stitch) -->
 <div class="row g-3 mb-4">
     <div class="col-sm-6 col-lg">
         <div class="stat-card p-3 d-flex align-items-center justify-content-between">
             <div>
-                <span class="text-muted small text-uppercase fw-bold">Total Vehículos</span>
-                <h3 class="fw-bold mb-0 text-dark">{{ total_total }}</h3>
+                <span class="small fw-semibold d-block" style="color: #505F76;">Total en stock</span>
+                <h3 class="fw-bold mb-0 mt-1" style="color: #01072c;">{{ total_total }}</h3>
             </div>
-            <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle">
-                <i class="bi bi-car-front-fill fs-3"></i>
-            </div>
-        </div>
-    </div>
-    <div class="col-sm-6 col-lg">
-        <div class="stat-card p-3 d-flex align-items-center justify-content-between">
-            <div>
-                <span class="text-muted small text-uppercase fw-bold">Visibles Catálogo</span>
-                <h3 class="fw-bold mb-0 text-success">{{ total_disponibles }}</h3>
-            </div>
-            <div class="bg-success bg-opacity-10 text-success p-3 rounded-circle">
-                <i class="bi bi-check-circle-fill fs-3"></i>
+            <div class="stat-icon-box" style="color: #01072c;">
+                <i class="bi bi-car-front-fill fs-4"></i>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-lg">
         <div class="stat-card p-3 d-flex align-items-center justify-content-between">
             <div>
-                <span class="text-muted small text-uppercase fw-bold">⭐ Destacados</span>
-                <h3 class="fw-bold mb-0 text-warning">{{ total_destacados }}</h3>
+                <span class="small fw-semibold d-block" style="color: #505F76;">Visibles en web</span>
+                <h3 class="fw-bold mb-0 mt-1" style="color: #15803d;">{{ total_disponibles }}</h3>
             </div>
-            <div class="bg-warning bg-opacity-10 text-warning p-3 rounded-circle">
-                <i class="bi bi-star-fill fs-3"></i>
+            <div class="stat-icon-box" style="color: #15803d;">
+                <i class="bi bi-eye-fill fs-4"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg">
+        <div class="stat-card stat-card-gold p-3 d-flex align-items-center justify-content-between">
+            <div>
+                <span class="small fw-semibold d-block" style="color: #653E00;">Destacados</span>
+                <h3 class="fw-bold mb-0 mt-1" style="color: #653E00;">{{ total_destacados }}</h3>
+            </div>
+            <div class="stat-icon-box bg-white border border-warning" style="color: #653E00;">
+                <i class="bi bi-star-fill fs-4"></i>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-lg">
         <div class="stat-card p-3 d-flex align-items-center justify-content-between">
             <div>
-                <span class="text-muted small text-uppercase fw-bold">Pausados</span>
-                <h3 class="fw-bold mb-0 text-secondary">{{ total_pausados }}</h3>
+                <span class="small fw-semibold d-block" style="color: #505F76;">Pausados</span>
+                <h3 class="fw-bold mb-0 mt-1" style="color: #505F76;">{{ total_pausados }}</h3>
             </div>
-            <div class="bg-secondary bg-opacity-10 text-secondary p-3 rounded-circle">
-                <i class="bi bi-eye-slash-fill fs-3"></i>
+            <div class="stat-icon-box" style="color: #505F76;">
+                <i class="bi bi-pause-circle-fill fs-4"></i>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-lg">
         <div class="stat-card p-3 d-flex align-items-center justify-content-between">
             <div>
-                <span class="text-muted small text-uppercase fw-bold">Entregas Instagram</span>
-                <h3 class="fw-bold mb-0" style="color: #bc1888;">{{ total_entregas }}</h3>
+                <span class="small fw-semibold d-block" style="color: #505F76;">Entregas Instagram</span>
+                <h3 class="fw-bold mb-0 mt-1" style="color: #bc1888;">{{ total_entregas }}</h3>
             </div>
-            <div class="p-3 rounded-circle" style="background-color: rgba(225, 48, 108, 0.1); color: #bc1888;">
-                <i class="bi bi-instagram fs-3"></i>
+            <div class="stat-icon-box" style="background: rgba(225, 48, 108, 0.1); color: #bc1888;">
+                <i class="bi bi-instagram fs-4"></i>
             </div>
         </div>
     </div>

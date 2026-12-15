@@ -16,23 +16,27 @@ $santillan-amber: #f59e0b;
 $santillan-amber-dark: #b45309;
 $whatsapp-green: #25d366;
 
-// Superficies y texto (Tokens Stitch)
-$surface-bg: #f7f9fb;
+// Superficies y texto (Tokens Stitch — Portal Concesionaria Quemú Quemú)
+$surface-bg: #f8fafc;
 $surface-card: #ffffff;
 $surface-low: #f2f4f6;
 $surface-container: #eceef0;
 $surface-high: #e6e8ea;
-$border-subtle: #e0e3e5;
+$surface-muted: #EAF1FF;
+$on-surface-muted: #38485D;
+$gold-surface: #fffbeb;
+$on-gold-surface: #653E00;
+$border-subtle: #e2e8f0;
 $border-strong: #cbd5e1;
 
-$text-primary: #191c1e;
-$text-dark: #0f172a;
-$text-secondary: #46464e;
+$text-primary: #0B1C30;
+$text-dark: #0B1C30;
+$text-secondary: #505F76;
 $text-muted: #64748b;
 
-// Tipografía unificada (Stitch)
-$font-heading: 'Manrope', sans-serif;
-$font-body: 'Manrope', sans-serif;
+// Tipografía oficial Stitch (Montserrat + Open Sans)
+$font-heading: 'Montserrat', sans-serif;
+$font-body: 'Open Sans', sans-serif;
 
 // Radios y sombras
 $radius-sm: 8px;

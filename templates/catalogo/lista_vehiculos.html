@@ -84,29 +84,42 @@
     </div>
 </div>
 
-<!-- SECCIÓN: AUTOS DESTACADOS (Exacto Stitch + Motor) -->
+<!-- SECCIÓN: AUTOS DESTACADOS (Vitrina 2 columnas + Miniaturas + Lightbox — Stitch) -->
 {% if autos_destacados %}
-<section id="autos-destacados" class="py-5" style="background: #f7f9fb;">
+<section id="autos-destacados" class="py-5" style="background: #f8fafc;">
     <div class="container py-2">
 
-        <!-- Encabezado de la sección -->
-        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4 pb-1">
+        <!-- Encabezado + Controles -->
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
             <div>
-                <span class="section-eyebrow">SELECCIÓN PREMIUM</span>
-                <h2 class="stitch-section-title mb-0">Autos Destacados</h2>
+                <span class="section-eyebrow">Selección de la semana</span>
+                <div class="d-flex align-items-center gap-2">
+                    <h2 class="stitch-section-title mb-0">Autos Destacados</h2>
+                    <span id="destacadosCounterBadge" class="badge rounded-pill bg-light text-dark border fw-semibold ms-1" style="font-size: 0.75rem;">
+                        1 / {{ autos_destacados|length }}
+                    </span>
+                </div>
             </div>
-            <a href="#catalogo" class="stitch-explore-link">
-                <span>Explorar todo el stock</span>
-                <span class="material-symbols-outlined">chevron_right</span>
-            </a>
+
+            {% if autos_destacados|length > 1 %}
+            <div class="d-flex align-items-center gap-2">
+                <button class="destacado-nav-btn" type="button" data-bs-target="#carouselAutosDestacados" data-bs-slide="prev" title="Unidad destacada anterior" aria-label="Anterior">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">chevron_left</span>
+                </button>
+                <button class="destacado-nav-btn" type="button" data-bs-target="#carouselAutosDestacados" data-bs-slide="next" title="Siguiente unidad destacada" aria-label="Siguiente">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">chevron_right</span>
+                </button>
+            </div>
+            {% endif %}
         </div>
 
-        <!-- Grilla de Cards Destacadas (4 columnas en desktop, exacto Stitch) -->
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="destacadosGrid">
-            {% for vehiculo in autos_destacados %}
-                <div class="col">
-                    <article class="stitch-vehicle-card card-destacado-stitch h-100 d-flex flex-column">
-                        <!-- Lista oculta de todas las fotos para el visor lightbox -->
+        <!-- Tarjeta Vitrina 2 Columnas -->
+        <div id="carouselAutosDestacados"
+             class="carousel slide"
+             {% if autos_destacados|length > 1 %}data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="hover"{% else %}data-bs-interval="false"{% endif %}>
+            <div class="carousel-inner destacado-showcase-card">
+                {% for vehiculo in autos_destacados %}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}" data-index="{{ forloop.counter0 }}">
                         <div class="d-none destacado-fotos-list"
                              data-titulo="{{ vehiculo.marca }} {{ vehiculo.modelo }} ({{ vehiculo.anio }})"
                              data-detalle-url="{{ vehiculo.get_absolute_url }}">
@@ -117,57 +130,115 @@
                             {% endfor %}
                         </div>
 
-                        <div class="stitch-card-media">
-                            {% if vehiculo.primera_imagen and vehiculo.primera_imagen.imagen %}
-                                <button type="button"
-                                        class="destacado-img-clickable js-open-destacado-lightbox"
-                                        aria-label="Ampliar foto de {{ vehiculo.marca }} {{ vehiculo.modelo }}"
-                                        title="Click para ampliar foto">
-                                    <img src="{{ vehiculo.primera_imagen.imagen.url }}"
-                                         alt="{{ vehiculo.marca }} {{ vehiculo.modelo }}"
-                                         {% if not forloop.first %}loading="lazy"{% endif %}>
-                                </button>
-                            {% else %}
-                                <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-secondary bg-light">
-                                    <i class="bi bi-camera fs-1 mb-1"></i>
-                                    <span class="small">Sin fotografía</span>
-                                </div>
-                            {% endif %}
-
-                            <span class="badge-destacado-stitch">
-                                <span class="material-symbols-outlined">star</span>
-                                Destacado
-                            </span>
-                        </div>
-
-                        <div class="stitch-card-body flex-grow-1 d-flex flex-column justify-content-between">
-                            <div>
-                                <h3 class="stitch-card-title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h3>
-                                <div class="stitch-card-meta">
-                                    <span><span class="material-symbols-outlined">calendar_today</span> {{ vehiculo.anio }}</span>
-                                    <span><span class="material-symbols-outlined">speed</span> {{ vehiculo.motor }}</span>
-                                    <span><span class="material-symbols-outlined">settings</span> {{ vehiculo.transmision }}</span>
-                                </div>
+                        <div class="row g-0 destacado-slide-row">
+                            <!-- Foto 7 cols -->
+                            <div class="col-lg-7 destacado-img-col" style="min-height: 380px;">
+                                {% if vehiculo.primera_imagen and vehiculo.primera_imagen.imagen %}
+                                    <button type="button"
+                                            class="destacado-img-clickable js-open-destacado-lightbox"
+                                            aria-label="Ampliar fotografía de {{ vehiculo.marca }} {{ vehiculo.modelo }}">
+                                        <img src="{{ vehiculo.primera_imagen.imagen.url }}"
+                                             alt="{{ vehiculo.marca }} {{ vehiculo.modelo }}"
+                                             {% if not forloop.first %}loading="lazy"{% endif %}
+                                             decoding="async">
+                                        <span class="destacado-zoom-hint">
+                                            <span class="material-symbols-outlined" style="font-size: 16px;">zoom_in</span>
+                                            <span>Ver pantalla completa</span>
+                                        </span>
+                                    </button>
+                                {% else %}
+                                    <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-secondary bg-light">
+                                        <i class="bi bi-camera fs-1 mb-2"></i>
+                                        <span class="small">Sin fotografía disponible</span>
+                                    </div>
+                                {% endif %}
                             </div>
 
-                            <div class="stitch-card-footer">
-                                <div>
-                                    <span class="stitch-price-label">Precio</span>
-                                    {% if vehiculo.precio %}
-                                        <span class="stitch-price-val">$ {{ vehiculo.precio|floatformat:0 }}</span>
-                                    {% else %}
-                                        <span class="stitch-price-val text-secondary" style="font-size: 0.95rem;">Consultar</span>
-                                    {% endif %}
+                            <!-- Info 5 cols -->
+                            <div class="col-lg-5">
+                                <div class="destacado-info-col justify-content-between" style="min-height: 380px; height: auto;">
+                                    <div class="d-flex flex-column gap-3">
+                                        <div class="d-flex align-items-center justify-content-between gap-2">
+                                            <span class="badge-gold-stitch">
+                                                <span class="material-symbols-outlined">star</span>
+                                                <span>Destacado</span>
+                                            </span>
+                                            <span class="fw-semibold small text-secondary">{{ vehiculo.categoria }}</span>
+                                        </div>
+
+                                        <div>
+                                            <h3 class="fw-bold mb-1" style="color: #0B1C30; font-size: 1.45rem;">
+                                                {{ vehiculo.marca }} {{ vehiculo.modelo }}
+                                            </h3>
+                                            {% if vehiculo.precio %}
+                                                <p class="fw-bold mb-0" style="color: #01072c; font-size: 1.75rem; font-variant-numeric: tabular-nums;">
+                                                    $ {{ vehiculo.precio|floatformat:0 }}
+                                                </p>
+                                            {% else %}
+                                                <span class="badge bg-light text-secondary border fw-semibold px-3 py-2 rounded-pill">Consultar precio</span>
+                                            {% endif %}
+                                        </div>
+
+                                        {% if vehiculo.descripcion %}
+                                            <p class="text-secondary small mb-0 destacado-desc-clamp">{{ vehiculo.descripcion }}</p>
+                                        {% endif %}
+
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <span class="destacado-spec-pill-stitch">{{ vehiculo.anio }}</span>
+                                            <span class="destacado-spec-pill-stitch">{{ vehiculo.motor }}</span>
+                                            <span class="destacado-spec-pill-stitch">{{ vehiculo.transmision }}</span>
+                                            <span class="destacado-spec-pill-stitch">{{ vehiculo.combustible }}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-3 d-flex flex-wrap align-items-center gap-2">
+                                        <a href="{{ vehiculo.get_absolute_url }}" class="btn btn-destacado-primary flex-grow-1 text-center text-decoration-none">
+                                            Ver más detalles
+                                        </a>
+                                        <a href="https://wa.me/5492302518898?text=Hola%20Pablo,%20me%20interesa%20el%20{{ vehiculo.marca|urlencode }}%20{{ vehiculo.modelo|urlencode }}%20{{ vehiculo.anio }}"
+                                           target="_blank"
+                                           rel="noopener"
+                                           class="btn btn-destacado-wa text-decoration-none">
+                                            <span class="material-symbols-outlined" style="font-size: 18px;">chat</span>
+                                            <span>Consultar</span>
+                                        </a>
+                                    </div>
                                 </div>
-                                <a href="{{ vehiculo.get_absolute_url }}" class="btn btn-santillan-detail">
-                                    Ver detalle
-                                </a>
                             </div>
                         </div>
-                    </article>
-                </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Tira de Miniaturas -->
+        {% if autos_destacados|length > 1 %}
+        <div id="destacadosThumbsTrack" class="destacados-thumbs-track justify-content-start justify-content-md-center mt-2" role="tablist" aria-label="Seleccionar auto destacado">
+            {% for vehiculo in autos_destacados %}
+                <button type="button"
+                        class="destacado-thumb-btn {% if forloop.first %}active{% endif %}"
+                        data-slide-to="{{ forloop.counter0 }}"
+                        aria-label="Mostrar {{ vehiculo.marca }} {{ vehiculo.modelo }}"
+                        aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
+                    {% if vehiculo.primera_imagen and vehiculo.primera_imagen.imagen %}
+                        <img src="{{ vehiculo.primera_imagen.imagen.url }}"
+                             alt="{{ vehiculo.marca }} {{ vehiculo.modelo }}"
+                             class="destacado-thumb-img"
+                             loading="lazy"
+                             decoding="async">
+                    {% else %}
+                        <span class="destacado-thumb-img"><i class="bi bi-camera"></i></span>
+                    {% endif %}
+                    <span class="overflow-hidden">
+                        <span class="destacado-thumb-title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</span>
+                        <span class="destacado-thumb-year">
+                            {{ vehiculo.anio }}{% if vehiculo.precio %} · $ {{ vehiculo.precio|floatformat:0 }}{% endif %}
+                        </span>
+                    </span>
+                </button>
             {% endfor %}
         </div>
+        {% endif %}
 
     </div>
 </section>
@@ -378,47 +449,46 @@
         </div>
     {% endif %}
 
-    <!-- Grilla de Vehículos en Cards (Exacto Stitch + Motor) -->
+    <!-- Grilla de Vehículos en Cards (Exacto Stitch: Portal Concesionaria Quemú Quemú) -->
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-3">
         {% for vehiculo in vehiculos %}
             <div class="col">
-                <article class="stitch-vehicle-card h-100 d-flex flex-column">
-                    <!-- Imagen del Vehículo (limpia, 16:9 como Stitch) -->
-                    <div class="stitch-card-media">
-                        {% if vehiculo.primera_imagen and vehiculo.primera_imagen.imagen %}
-                            <img src="{{ vehiculo.primera_imagen.imagen.url }}" alt="{{ vehiculo.marca }} {{ vehiculo.modelo }}" loading="lazy" decoding="async">
-                        {% else %}
-                            <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-secondary bg-light">
-                                <i class="bi bi-camera fs-1 mb-1"></i>
-                                <span class="small">Sin fotografía disponible</span>
-                            </div>
-                        {% endif %}
+                <article class="stitch-vehicle-card h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="stitch-card-media">
+                            {% if vehiculo.primera_imagen and vehiculo.primera_imagen.imagen %}
+                                <img src="{{ vehiculo.primera_imagen.imagen.url }}" alt="{{ vehiculo.marca }} {{ vehiculo.modelo }}" loading="lazy" decoding="async">
+                            {% else %}
+                                <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-secondary bg-light">
+                                    <i class="bi bi-camera fs-1 mb-1"></i>
+                                    <span class="small">Sin fotografía disponible</span>
+                                </div>
+                            {% endif %}
+
+                            {% if vehiculo.destacado %}
+                                <span class="stitch-badge-gold">Destacado</span>
+                            {% endif %}
+                            <span class="stitch-badge-cat">{{ vehiculo.categoria }}</span>
+                        </div>
+
+                        <div class="p-3 p-lg-4 d-flex flex-column gap-2">
+                            <span class="stitch-card-eyebrow">{{ vehiculo.marca }} · {{ vehiculo.anio }}</span>
+                            <h3 class="stitch-card-title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h3>
+                            {% if vehiculo.precio %}
+                                <p class="stitch-card-price">$ {{ vehiculo.precio|floatformat:0 }}</p>
+                            {% else %}
+                                <p class="stitch-card-price text-secondary" style="font-size: 0.98rem;">Consultar precio</p>
+                            {% endif %}
+                            <p class="stitch-card-specs-line">
+                                {{ vehiculo.motor }} · {{ vehiculo.transmision }} · {{ vehiculo.combustible }}
+                            </p>
+                        </div>
                     </div>
 
-                    <!-- Contenido de la Card (Exacto Stitch + Motor) -->
-                    <div class="stitch-card-body flex-grow-1 d-flex flex-column justify-content-between">
-                        <div>
-                            <h3 class="stitch-card-title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h3>
-                            <div class="stitch-card-meta">
-                                <span><span class="material-symbols-outlined">calendar_today</span> {{ vehiculo.anio }}</span>
-                                <span><span class="material-symbols-outlined">speed</span> {{ vehiculo.motor }}</span>
-                                <span><span class="material-symbols-outlined">settings</span> {{ vehiculo.transmision }}</span>
-                            </div>
-                        </div>
-
-                        <div class="stitch-card-footer">
-                            <div>
-                                <span class="stitch-price-label">Precio</span>
-                                {% if vehiculo.precio %}
-                                    <span class="stitch-price-val">$ {{ vehiculo.precio|floatformat:0 }}</span>
-                                {% else %}
-                                    <span class="stitch-price-val text-secondary" style="font-size: 0.95rem;">Consultar</span>
-                                {% endif %}
-                            </div>
-                            <a href="{{ vehiculo.get_absolute_url }}" class="btn btn-santillan-detail">
-                                Ver detalle
-                            </a>
-                        </div>
+                    <div class="px-3 px-lg-4 pb-3 pb-lg-4 pt-0">
+                        <a href="{{ vehiculo.get_absolute_url }}" class="btn btn-stitch-catalog text-decoration-none d-inline-flex align-items-center justify-content-center">
+                            Ver más detalles
+                        </a>
                     </div>
                 </article>
             </div>
@@ -641,13 +711,43 @@
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         // =====================================================================
-        // Visor Lightbox de Autos Destacados
+        // Carrusel de Autos Destacados (5s + Miniaturas + Visor Lightbox)
         // =====================================================================
         (function initAutosDestacados() {
-            const gridEl = document.getElementById('destacadosGrid');
+            const carouselEl = document.getElementById('carouselAutosDestacados');
             const modalEl = document.getElementById('modalImagenDestacado');
-            if (!gridEl || !modalEl || typeof bootstrap === 'undefined') return;
+            if (!carouselEl || typeof bootstrap === 'undefined') return;
 
+            const totalSlides = carouselEl.querySelectorAll('.carousel-item').length;
+            const thumbsTrack = document.getElementById('destacadosThumbsTrack');
+            const thumbBtns = thumbsTrack ? Array.from(thumbsTrack.querySelectorAll('.destacado-thumb-btn')) : [];
+            const counterBadge = document.getElementById('destacadosCounterBadge');
+
+            const carouselInstance = bootstrap.Carousel.getOrCreateInstance(carouselEl, {
+                interval: totalSlides > 1 ? 5000 : false,
+                ride: totalSlides > 1 ? 'carousel' : false,
+                pause: 'hover',
+                touch: true
+            });
+
+            thumbBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const idx = parseInt(this.getAttribute('data-slide-to'), 10);
+                    if (!isNaN(idx)) carouselInstance.to(idx);
+                });
+            });
+
+            carouselEl.addEventListener('slide.bs.carousel', function (event) {
+                const nextIdx = event.to;
+                if (counterBadge) counterBadge.textContent = (nextIdx + 1) + ' / ' + totalSlides;
+                thumbBtns.forEach(function (btn, i) {
+                    const isActive = i === nextIdx;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-current', isActive ? 'true' : 'false');
+                });
+            });
+
+            if (!modalEl) return;
             const modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
             const modalTitle = document.getElementById('modalImagenDestacadoLabel');
             const modalImg = document.getElementById('lightboxDestacadoImg');
@@ -674,11 +774,11 @@
                 }
             }
 
-            gridEl.querySelectorAll('.js-open-destacado-lightbox').forEach(function (trigger) {
+            carouselEl.querySelectorAll('.js-open-destacado-lightbox').forEach(function (trigger) {
                 trigger.addEventListener('click', function () {
-                    const cardItem = this.closest('.card-destacado-stitch');
-                    if (!cardItem) return;
-                    const fotosContainer = cardItem.querySelector('.destacado-fotos-list');
+                    const slideItem = this.closest('.carousel-item');
+                    if (!slideItem) return;
+                    const fotosContainer = slideItem.querySelector('.destacado-fotos-list');
                     if (!fotosContainer) return;
 
                     currentFotos = Array.from(fotosContainer.querySelectorAll('span[data-src]'))
@@ -687,15 +787,11 @@
 
                     if (!currentFotos.length) return;
                     currentFotoIdx = 0;
-
-                    if (modalTitle) {
-                        modalTitle.textContent = fotosContainer.getAttribute('data-titulo') || 'Vehículo Destacado';
-                    }
-                    if (modalDetalleLink) {
-                        modalDetalleLink.href = fotosContainer.getAttribute('data-detalle-url') || '#';
-                    }
+                    if (modalTitle) modalTitle.textContent = fotosContainer.getAttribute('data-titulo') || 'Vehículo Destacado';
+                    if (modalDetalleLink) modalDetalleLink.href = fotosContainer.getAttribute('data-detalle-url') || '#';
 
                     renderLightboxFoto();
+                    carouselInstance.pause();
                     modalInstance.show();
                 });
             });
@@ -720,11 +816,12 @@
 
             document.addEventListener('keydown', function (e) {
                 if (!modalEl.classList.contains('show') || currentFotos.length <= 1) return;
-                if (e.key === 'ArrowLeft') {
-                    prevBtn.click();
-                } else if (e.key === 'ArrowRight') {
-                    nextBtn.click();
-                }
+                if (e.key === 'ArrowLeft') prevBtn.click();
+                else if (e.key === 'ArrowRight') nextBtn.click();
+            });
+
+            modalEl.addEventListener('hidden.bs.modal', function () {
+                if (totalSlides > 1) carouselInstance.cycle();
             });
         })();
 

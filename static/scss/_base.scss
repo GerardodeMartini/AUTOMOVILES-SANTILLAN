@@ -46,13 +46,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6, .brand-font,
-.btn, .form-control, .badge, .card, input, textarea, select, button {
-  font-family: $font-body;
+h1, h2, h3, h4, h5, h6, .brand-font {
+  font-family: $font-heading;
+  letter-spacing: -0.02em;
 }
 
-h1, h2, h3, h4, h5, .brand-font {
-  letter-spacing: -0.02em;
+.btn, .form-control, .badge, .card, input, textarea, select, button {
+  font-family: $font-body;
 }
 
 .hover-lift {
