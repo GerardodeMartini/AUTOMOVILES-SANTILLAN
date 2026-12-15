@@ -25,9 +25,13 @@
             padding: 3rem 0 2rem;
         }
         .prox-logo {
-            max-height: 92px;
-            width: auto;
-            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+            height: 112px;
+            width: 112px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 2px solid rgba(114, 197, 214, 0.45);
+            background-color: #01072c;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), 0 0 18px rgba(114, 197, 214, 0.25);
         }
         .prox-badge {
             display: inline-flex;
@@ -66,7 +70,7 @@
             <div class="row align-items-center g-4 g-lg-5">
                 <!-- Columna Izquierda: Logo + Próximamente + Contacto directo -->
                 <div class="col-lg-6 text-center text-lg-start">
-                    <img src="{% static 'img/logo.png' %}" alt="Automóviles Santillán" class="prox-logo mb-4">
+                    <img src="{% static 'img/logo_redondo.png' %}" alt="Automóviles Santillán" class="prox-logo mb-4">
 
                     <div class="mb-3">
                         <span class="prox-badge">
