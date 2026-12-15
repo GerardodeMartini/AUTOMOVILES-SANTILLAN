@@ -7,6 +7,9 @@ python manage.py migrate --noinput
 echo "==> [Coolify] Asegurando superusuario inicial..."
 python manage.py crear_superusuario || true
 
+echo "==> [Coolify] Cargando entregas iniciales de Instagram si la BD está vacía..."
+python manage.py cargar_entregas_iniciales || true
+
 echo "==> [Coolify] Recolectando archivos estáticos..."
 python manage.py collectstatic --noinput
 
