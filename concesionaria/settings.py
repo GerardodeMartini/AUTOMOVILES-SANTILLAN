@@ -133,7 +133,10 @@ else:
 
     if HAS_ENVIRON:
         DATABASES = {
-            'default': env.db_url_config(DATABASE_URL, engine='django.db.backends.postgresql')
+            'default': {
+                **env.db_url_config(DATABASE_URL, engine='django.db.backends.postgresql'),
+                'CONN_MAX_AGE': 60,
+            }
         }
     else:
         parsed = urlparse(DATABASE_URL)
@@ -145,6 +148,7 @@ else:
                 'PASSWORD': parsed.password or os.getenv('DB_PASSWORD', 'postgres'),
                 'HOST': parsed.hostname or os.getenv('DB_HOST', 'localhost'),
                 'PORT': parsed.port or int(os.getenv('DB_PORT', '5432')),
+                'CONN_MAX_AGE': 60,
             }
         }
 

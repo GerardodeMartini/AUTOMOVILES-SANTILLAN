@@ -93,8 +93,9 @@ class Vehiculo(models.Model):
 
     @property
     def primera_imagen(self):
-        """Devuelve la primera imagen asociada o None si no tiene."""
-        return self.imagenes.first()
+        """Devuelve la primera imagen asociada usando el prefetch cache si está disponible."""
+        imagenes = list(self.imagenes.all())
+        return imagenes[0] if imagenes else None
 
 
 class VehiculoImagen(models.Model):
