@@ -55,6 +55,10 @@ else:
 # Modo Próximamente (stand-by): poner PROXIMAMENTE_MODE=True en Coolify
 PROXIMAMENTE_MODE = os.getenv('PROXIMAMENTE_MODE', 'False').lower() in ('true', '1', 'yes')
 
+# Cloudflare Turnstile (opcional: si se configuran en Coolify, protege /panel/login/)
+TURNSTILE_SITE_KEY = os.getenv('TURNSTILE_SITE_KEY', '')
+TURNSTILE_SECRET_KEY = os.getenv('TURNSTILE_SECRET_KEY', '')
+
 # CSRF Trusted Origins (requerido para despliegues con dominio o HTTPS en Coolify)
 csrf_env = os.getenv('CSRF_TRUSTED_ORIGINS', '')
 if csrf_env:

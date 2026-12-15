@@ -1,3 +1,7 @@
+import json
+import urllib.parse
+import urllib.request
+from django.conf import settings
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.contrib.auth import login, logout
@@ -112,16 +116,53 @@ def es_administrador(user):
     return user.is_authenticated and (user.is_superuser or user.is_staff)
 
 
+def verificar_turnstile(token, remote_ip=None):
+    """Valida el token de Cloudflare Turnstile contra la API oficial."""
+    secret = getattr(settings, 'TURNSTILE_SECRET_KEY', '')
+    if not secret:
+        return True
+    if not token:
+        return False
+    payload = {'secret': secret, 'response': token}
+    if remote_ip:
+        payload['remoteip'] = remote_ip
+    data = urllib.parse.urlencode(payload).encode('utf-8')
+    req = urllib.request.Request(
+        'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+        data=data,
+        method='POST',
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            result = json.loads(resp.read().decode('utf-8'))
+            return bool(result.get('success'))
+    except Exception:
+        return False
+
+
 def panel_login(request):
     """
     Pantalla de inicio de sesión HTML personalizada para el panel de administración.
-    Valida credenciales de superusuario/staff.
+    Valida credenciales de superusuario/staff y Cloudflare Turnstile si está configurado.
     """
     if es_administrador(request.user):
         return redirect('catalogo:panel_dashboard')
 
+    turnstile_site_key = getattr(settings, 'TURNSTILE_SITE_KEY', '')
+    turnstile_activo = bool(turnstile_site_key and getattr(settings, 'TURNSTILE_SECRET_KEY', ''))
+
     if request.method == 'POST':
         form = PanelLoginForm(request, data=request.POST)
+        if turnstile_activo:
+            token = request.POST.get('cf-turnstile-response', '')
+            ip_cliente = request.META.get('HTTP_CF_CONNECTING_IP') or request.META.get('REMOTE_ADDR')
+            if not verificar_turnstile(token, ip_cliente):
+                messages.error(request, "Por favor, completá la verificación de seguridad anti-bots.")
+                return render(request, 'panel/login.html', {
+                    'form': form,
+                    'turnstile_site_key': turnstile_site_key,
+                })
+
         if form.is_valid():
             user = form.get_user()
             if user.is_superuser or user.is_staff:
@@ -135,7 +176,10 @@ def panel_login(request):
     else:
         form = PanelLoginForm()
 
-    return render(request, 'panel/login.html', {'form': form})
+    return render(request, 'panel/login.html', {
+        'form': form,
+        'turnstile_site_key': turnstile_site_key,
+    })
 
 
 def panel_logout(request):
