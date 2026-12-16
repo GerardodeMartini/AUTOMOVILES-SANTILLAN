@@ -505,60 +505,36 @@
 
 </div>
 
-<!-- SECCIÓN: CONFIARON EN NOSOTROS -->
-<section id="confianza" class="py-5" style="background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%); border-top: 1px solid #e2e8f0;">
-    <div class="container">
-        
-        <!-- Encabezado de la sección -->
-        <div class="text-center mb-4">
-            <!-- Pre-título: Seguinos en nuestras redes con solo los logos -->
-            <div class="d-inline-flex align-items-center justify-content-center gap-2 mb-2">
-                <span class="fs-6 fw-semibold text-secondary text-uppercase" style="letter-spacing: 0.5px;">Seguinos en nuestras redes:</span>
-                
-                <a href="https://www.facebook.com/autossantillan/" target="_blank" rel="noopener noreferrer" class="social-icon-raw text-decoration-none d-inline-flex align-items-center px-1" title="Seguinos en Facebook (@autossantillan)" style="color: #1877f2; font-size: 1.5rem;">
-                    <i class="bi bi-facebook"></i>
-                </a>
-
-                <a href="https://www.instagram.com/automovilessantillan/" target="_blank" rel="noopener noreferrer" class="social-icon-raw text-decoration-none d-inline-flex align-items-center px-1" title="Seguinos en Instagram" style="color: #e1306c; font-size: 1.5rem;">
-                    <i class="bi bi-instagram"></i>
-                </a>
+<!-- SECCIÓN: CONFIARON EN NOSOTROS (Calco exacto Stitch) -->
+<section id="confianza" class="py-5 bg-white border-top border-bottom">
+    <div class="container py-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <span class="section-eyebrow">@automovilessantillan</span>
+                <h2 class="stitch-section-title mb-0">Confiaron en nosotros</h2>
             </div>
-
-            <!-- Título principal -->
-            <span class="section-eyebrow">CLIENTES REALES</span>
-            <h2 class="fw-bold text-dark display-6 mb-2" style="letter-spacing: -0.5px;">
-                Confiaron en nosotros
-            </h2>
-            <div style="width: 60px; height: 3px; background: #e90b0f; margin: 10px auto 16px; border-radius: 2px;"></div>
-            
-            <!-- Frase de agradecimiento estirada exactamente en dos renglones -->
-            <p class="text-secondary fst-italic mb-2 frase-confianza">
-                <span class="frase-linea-1">"Agradecemos profundamente a cada cliente que elige nuestros vehículos y deposita su confianza en nosotros.</span>
-                <span class="frase-linea-2">Nuestro compromiso de cada día es brindar siempre asesoramiento honesto, documentación al día y la mejor calidad en cada operación."</span>
-            </p>
+            <a href="https://www.instagram.com/automovilessantillan/" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-semibold small d-inline-flex align-items-center gap-1" style="color: #01072c; font-family: 'Montserrat', sans-serif;">
+                <span>Seguir en Instagram</span>
+                <span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
+            </a>
         </div>
 
-        <!-- Tarjetas de posteos de Instagram para las entregas reales -->
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center align-items-stretch mt-2">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 align-items-stretch">
             {% for entrega in entregas %}
             <div class="col">
                 <article class="instagram-card">
                     <div class="instagram-header">
                         <div class="d-flex align-items-center gap-2">
-                            <div class="instagram-avatar-ring">
-                                <img src="{% static 'img/logo_redondo.png' %}" alt="Automóviles Santillán" class="instagram-avatar">
-                            </div>
+                            <img src="{% static 'img/logo_redondo.png' %}" alt="Automóviles Santillán" class="rounded-circle object-fit-cover flex-shrink-0" style="width: 34px; height: 34px;">
                             <div>
                                 <a href="https://www.instagram.com/automovilessantillan/" target="_blank" rel="noopener noreferrer" class="fw-bold text-dark text-decoration-none small d-block lh-1">
                                     automovilessantillan
                                 </a>
-                                <span class="text-muted" style="font-size: 0.72rem;">
-                                    <i class="bi bi-geo-alt-fill text-danger"></i> Quemú Quemú, La Pampa
-                                </span>
+                                <span class="text-secondary" style="font-size: 0.72rem;">Quemú Quemú, La Pampa</span>
                             </div>
                         </div>
-                        <a href="{{ entrega.url_post }}" target="_blank" rel="noopener noreferrer" class="text-danger" title="Ver en Instagram">
-                            <i class="bi bi-instagram fs-5"></i>
+                        <a href="{{ entrega.url_post }}" target="_blank" rel="noopener noreferrer" class="text-secondary text-decoration-none" title="Ver en Instagram">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">more_horiz</span>
                         </a>
                     </div>
 
@@ -569,35 +545,27 @@
                     <div class="instagram-actions">
                         <div class="d-flex align-items-center gap-3">
                             <button class="instagram-action-btn ig-like-btn" type="button" aria-label="Me gusta">
-                                <i class="bi bi-heart"></i>
+                                <span class="material-symbols-outlined" style="color: #e90b0f; font-variation-settings: 'FILL' 1;">favorite</span>
                             </button>
                             <a href="{{ entrega.url_post }}" target="_blank" rel="noopener noreferrer" class="instagram-action-btn" aria-label="Comentar">
-                                <i class="bi bi-chat"></i>
+                                <span class="material-symbols-outlined">chat_bubble_outline</span>
                             </a>
                             <a href="https://wa.me/?text=Mir%C3%A1%20esta%20entrega%20en%20Autom%C3%B3viles%20Santill%C3%A1n%20{{ entrega.url_post|urlencode }}" target="_blank" rel="noopener noreferrer" class="instagram-action-btn" aria-label="Compartir">
-                                <i class="bi bi-send"></i>
+                                <span class="material-symbols-outlined">send</span>
                             </a>
                         </div>
-                        <button class="instagram-action-btn me-0" type="button" aria-label="Guardar">
-                            <i class="bi bi-bookmark"></i>
-                        </button>
+                        <a href="{{ entrega.url_post }}" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none small" style="color: #01072c; font-size: 0.75rem;">
+                            Ver post
+                        </a>
                     </div>
 
                     <div class="instagram-body">
                         <div class="instagram-caption">
                             <strong>automovilessantillan</strong> {{ entrega.caption }}
                         </div>
-                        {% if entrega.hashtags %}
-                        <div class="instagram-hashtags">
-                            {{ entrega.hashtags }}
-                        </div>
-                        {% endif %}
-                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
-                            <span class="instagram-date">{{ entrega.fecha_texto }}</span>
-                            <a href="{{ entrega.url_post }}" target="_blank" rel="noopener noreferrer" class="instagram-badge-link">
-                                <span>Ver en Instagram</span>
-                                <i class="bi bi-arrow-up-right"></i>
-                            </a>
+                        <div class="d-flex justify-content-between align-items-center gap-2 mt-auto pt-2 border-top">
+                            <span class="instagram-hashtags mb-0 text-truncate" style="color: #38485D;">{{ entrega.hashtags }}</span>
+                            <span class="instagram-date pt-0 mt-0 text-nowrap" style="text-transform: none;">{{ entrega.fecha_texto }}</span>
                         </div>
                     </div>
                 </article>
@@ -609,84 +577,64 @@
             </div>
             {% endfor %}
         </div>
-
-
     </div>
 </section>
 
-<!-- SECCIÓN: FORMULARIO DE CONTACTO DIRECTO CON PABLO -->
-<section id="contacto-directo" class="contacto-pablo-section py-5">
-    <div class="container">
-        <div class="contacto-pablo-card">
-            <div class="text-center mb-4">
-                <span class="section-eyebrow">ASESORAMIENTO DIRECTO</span>
-                <h2 class="fw-bold text-dark h3 mb-2" style="letter-spacing: -0.5px;">
-                    Envianos tu consulta
-                </h2>
-                <div style="width: 55px; height: 3px; background: #e90b0f; margin: 8px auto 12px; border-radius: 2px;"></div>
-                <p class="text-secondary small mb-0">
-                    Completá el formulario y comunicate directamente con <strong>Pablo</strong> por WhatsApp para recibir asesoramiento inmediato.
-                </p>
+<!-- SECCIÓN: FORMULARIO DE CONTACTO DIRECTO CON PABLO (Calco exacto Stitch) -->
+<section id="contacto-directo" class="py-5" style="background: #f8fafc;">
+    <div class="container py-2">
+        <div class="contacto-stitch-banner p-4 p-lg-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-5">
+                    <span class="d-block fw-semibold small mb-2" style="color: #72c5d6; font-family: 'Montserrat', sans-serif; font-size: 0.78rem;">Atención directa</span>
+                    <h2 class="fw-bold text-white mb-3" style="font-size: clamp(1.65rem, 2.5vw, 2.15rem);">Realiza tu consulta</h2>
+                    <p class="mb-0" style="color: #b8bccd; line-height: 1.6;">
+                        ¿Buscás un modelo en particular, querés cotizar tu usado o consultar por financiación? Completá tus datos y abrimos tu consulta directo en WhatsApp.
+                    </p>
+                </div>
+
+                <div class="col-lg-7">
+                    <form id="formContactoPablo" class="contacto-stitch-form-box p-4" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="contactoNombre" class="form-label fw-semibold small mb-1" style="color: #0B1C30;">
+                                    Nombre y apellido
+                                </label>
+                                <input type="text" class="form-control" id="contactoNombre" name="nombre" placeholder="Ej: Martín González" required>
+                                <div class="invalid-feedback">Por favor, ingresá tu nombre y apellido.</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="contactoTelefono" class="form-label fw-semibold small mb-1" style="color: #0B1C30;">
+                                    Teléfono o celular
+                                </label>
+                                <input type="tel" class="form-control" id="contactoTelefono" name="telefono" placeholder="Ej: 2302 55-1234" required>
+                                <div class="invalid-feedback">Por favor, ingresá un teléfono o celular de contacto.</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="contactoMensaje" class="form-label fw-semibold small mb-1" style="color: #0B1C30;">
+                                    Mensaje
+                                </label>
+                                <textarea class="form-control" id="contactoMensaje" name="mensaje" rows="3" placeholder="Contanos qué vehículo te interesa o si entregás un usado..." required></textarea>
+                                <div class="invalid-feedback">Por favor, escribí tu mensaje.</div>
+                            </div>
+
+                            <div class="col-12 d-flex justify-content-end pt-1">
+                                <button type="submit" class="btn btn-stitch-wa d-inline-flex align-items-center gap-2">
+                                    <span class="material-symbols-outlined" style="font-size: 18px;">send</span>
+                                    <span>Enviar por WhatsApp</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="contactoPabloFeedback" class="alert alert-success rounded-3 py-2 px-3 mt-3 mb-0 small text-center d-none" role="status">
+                            <i class="bi bi-check-circle-fill me-1"></i>
+                            Abriendo conversación directa con <strong>Pablo</strong> en WhatsApp...
+                        </div>
+                    </form>
+                </div>
             </div>
-
-            <form id="formContactoPablo" novalidate>
-                <div class="row g-3">
-                    <!-- Nombre y Apellido -->
-                    <div class="col-md-6">
-                        <label for="contactoNombre" class="form-label fw-semibold text-dark small mb-1">
-                            <i class="bi bi-person-fill text-danger me-1"></i>Nombre y apellido
-                        </label>
-                        <input type="text"
-                               class="form-control"
-                               id="contactoNombre"
-                               name="nombre"
-                               placeholder="Ej: Juan Pérez"
-                               required>
-                        <div class="invalid-feedback">Por favor, ingresá tu nombre y apellido.</div>
-                    </div>
-
-                    <!-- Teléfono o Celular -->
-                    <div class="col-md-6">
-                        <label for="contactoTelefono" class="form-label fw-semibold text-dark small mb-1">
-                            <i class="bi bi-telephone-fill text-danger me-1"></i>Teléfono o celular
-                        </label>
-                        <input type="tel"
-                               class="form-control"
-                               id="contactoTelefono"
-                               name="telefono"
-                               placeholder="Ej: 2302 518898"
-                               required>
-                        <div class="invalid-feedback">Por favor, ingresá un teléfono o celular de contacto.</div>
-                    </div>
-
-                    <!-- Mensaje -->
-                    <div class="col-12">
-                        <label for="contactoMensaje" class="form-label fw-semibold text-dark small mb-1">
-                            <i class="bi bi-chat-dots-fill text-danger me-1"></i>Mensaje
-                        </label>
-                        <textarea class="form-control"
-                                  id="contactoMensaje"
-                                  name="mensaje"
-                                  rows="4"
-                                  placeholder="Escribí tu mensaje o consulta..."
-                                  required></textarea>
-                        <div class="invalid-feedback">Por favor, escribí tu mensaje.</div>
-                    </div>
-
-                    <!-- Botón Enviar -->
-                    <div class="col-12 text-center pt-2">
-                        <button type="submit" class="btn btn-enviar-pablo d-inline-flex align-items-center justify-content-center gap-2">
-                            <i class="bi bi-whatsapp fs-5"></i>
-                            <span>Enviar</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div id="contactoPabloFeedback" class="alert alert-success rounded-3 py-2 px-3 mt-3 mb-0 small text-center d-none" role="status">
-                    <i class="bi bi-check-circle-fill me-1"></i>
-                    Abriendo conversación directa con <strong>Pablo</strong> en WhatsApp...
-                </div>
-            </form>
         </div>
     </div>
 </section>

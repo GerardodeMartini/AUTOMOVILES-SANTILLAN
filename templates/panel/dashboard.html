@@ -1,4 +1,5 @@
 {% extends 'panel/base_panel.html' %}
+{% load static %}
 
 {% block title %}Gestión del Catálogo | Panel de Configuración{% endblock %}
 
@@ -10,14 +11,15 @@
         border-spacing: 0;
     }
     .table-panel thead th {
-        background: #01072c !important;
-        color: #ffffff !important;
+        background: #f8fafc !important;
+        color: #64748b !important;
         font-size: 0.72rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.6px;
         padding: 13px 14px;
         border: none;
+        border-bottom: 1px solid #e2e8f0 !important;
         vertical-align: middle;
         white-space: nowrap;
     }
@@ -386,91 +388,86 @@
     </div>
 </div>
 
-<!-- SECCIÓN DE GESTIÓN DE ENTREGAS EN INSTAGRAM -->
-<div class="card border-0 shadow-sm rounded-4 mb-4 mt-5 overflow-hidden">
-    <div class="card-header bg-white border-0 py-3 px-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
-        <div class="d-flex align-items-center gap-2">
-            <span class="d-inline-flex p-2 rounded-3 text-white shadow-sm" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);">
-                <i class="bi bi-instagram fs-5"></i>
-            </span>
-            <div>
-                <h5 class="fw-bold mb-0 text-dark">Entregas de Instagram ("Confiaron en nosotros")</h5>
-                <p class="text-muted small mb-0">Publicaciones que se muestran automáticamente en la página de inicio (máximo 9 activas).</p>
-            </div>
+<!-- SECCIÓN DE GESTIÓN DE ENTREGAS EN INSTAGRAM (Stitch 3-col Grid) -->
+<div class="mt-5 mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-3">
+        <div>
+            <span class="d-block fw-bold text-uppercase" style="color: #BA1A1A; font-size: 0.72rem; letter-spacing: 0.8px;">@automovilessantillan</span>
+            <h4 class="fw-bold mb-1" style="color: #01072c;">Entregas de Instagram</h4>
+            <p class="text-muted small mb-0">Pegá el enlace de un posteo de Instagram para sumarlo automáticamente a la sección "Confiaron en nosotros" (máximo 9 activas).</p>
         </div>
-        <button type="button" class="btn btn-sm text-white fw-bold d-inline-flex align-items-center gap-1 shadow-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#modalAgregarInstagram" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border: none;">
-            <i class="bi bi-plus-circle-fill"></i>
-            <span>Agregar Posteo</span>
+        <button type="button" class="btn btn-sm text-white fw-bold d-inline-flex align-items-center gap-2 shadow-sm px-3 py-2 flex-shrink-0" data-bs-toggle="modal" data-bs-target="#modalAgregarInstagram" style="background: #01072c; border: none; border-radius: 8px;">
+            <i class="bi bi-instagram"></i>
+            <span>+ Agregar Posteo</span>
         </button>
     </div>
 
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0 table-panel">
-            <thead class="table-ig">
-                <tr>
-                    <th scope="col" class="col-foto-panel">Foto</th>
-                    <th scope="col" style="min-width: 280px; padding-left: 8px;">Texto / Felicitación</th>
-                    <th scope="col" style="min-width: 150px;">Fecha</th>
-                    <th scope="col" style="min-width: 120px;">Estado Web</th>
-                    <th scope="col" style="min-width: 110px;">Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for entrega in entregas %}
-                <tr>
-                    <td class="col-foto-panel">
-                        <a href="{{ entrega.url_post }}" target="_blank" title="Abrir en Instagram">
-                            <img src="{{ entrega.imagen.url }}" alt="Entrega" class="ig-thumb-panel">
-                        </a>
-                    </td>
-                    <td style="padding-left: 8px;">
-                        <div class="fw-semibold text-dark text-truncate" style="max-width: 540px; font-size: 0.83rem; line-height: 1.35; margin-bottom: 3px;" title="{{ entrega.caption }}">
-                            {{ entrega.caption }}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        {% for entrega in entregas %}
+        <div class="col">
+            <div class="card border shadow-sm rounded-4 h-100 overflow-hidden bg-white">
+                <div class="px-3 py-2 d-flex align-items-center justify-content-between border-bottom">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="rounded-circle overflow-hidden bg-light border d-flex align-items-center justify-content-center" style="width: 30px; height: 30px; flex-shrink: 0;">
+                            <img src="{% static 'img/logo_footer_redondo.png' %}" alt="Santillán" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
-                        <div class="text-truncate" style="max-width: 540px; font-size: 0.72rem; color: #64748b;">
-                            {{ entrega.hashtags }}
+                        <div style="line-height: 1.15;">
+                            <div class="fw-bold text-dark" style="font-size: 0.78rem;">automovilessantillan</div>
+                            <div class="text-muted" style="font-size: 0.68rem;">Quemú Quemú, La Pampa</div>
                         </div>
-                    </td>
-                    <td>
-                        <span class="badge bg-light text-dark border" style="font-size: 0.72rem; padding: 4px 8px; font-weight: 600;">{{ entrega.fecha_texto }}</span>
-                    </td>
-                    <td>
+                    </div>
+                    <a href="{{ entrega.url_post }}" target="_blank" rel="noopener noreferrer" class="text-muted" title="Abrir en Instagram">
+                        <i class="bi bi-box-arrow-up-right small"></i>
+                    </a>
+                </div>
+                <a href="{{ entrega.url_post }}" target="_blank" rel="noopener noreferrer" class="d-block bg-light" style="aspect-ratio: 1 / 1; overflow: hidden;">
+                    <img src="{{ entrega.imagen.url }}" alt="Entrega" class="w-100 h-100" style="object-fit: cover;">
+                </a>
+                <div class="p-3 d-flex flex-column flex-grow-1">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-heart-fill text-danger" style="font-size: 0.9rem;"></i>
+                            <i class="bi bi-chat text-dark" style="font-size: 0.9rem;"></i>
+                            <i class="bi bi-send text-dark" style="font-size: 0.9rem;"></i>
+                        </div>
+                        <span class="text-muted" style="font-size: 0.72rem;">{{ entrega.fecha_texto }}</span>
+                    </div>
+                    <p class="text-dark mb-1" style="font-size: 0.78rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;" title="{{ entrega.caption }}">
+                        <strong>automovilessantillan</strong> {{ entrega.caption }}
+                    </p>
+                    {% if entrega.hashtags %}
+                    <p class="text-muted mb-2 text-truncate" style="font-size: 0.7rem;">{{ entrega.hashtags }}</p>
+                    {% endif %}
+                    <div class="mt-auto pt-2 border-top d-flex align-items-center justify-content-between">
                         <form method="post" action="{% url 'catalogo:panel_instagram_toggle' entrega.pk %}" class="d-inline">
                             {% csrf_token %}
                             {% if entrega.activo %}
-                                <button type="submit" class="btn btn-success rounded-pill btn-toggle-panel shadow-sm" title="Click para ocultar de la web">
-                                    <i class="bi bi-check-circle me-1"></i> Visible
+                                <button type="submit" class="btn btn-link p-0 text-decoration-none fw-bold text-success" style="font-size: 0.76rem;" title="Click para ocultar de la web">
+                                    Publicado
                                 </button>
                             {% else %}
-                                <button type="submit" class="btn btn-secondary rounded-pill btn-toggle-panel" title="Click para mostrar en la web">
-                                    <i class="bi bi-eye-slash me-1"></i> Oculto
+                                <button type="submit" class="btn btn-link p-0 text-decoration-none fw-bold text-secondary" style="font-size: 0.76rem;" title="Click para mostrar en la web">
+                                    Oculto
                                 </button>
                             {% endif %}
                         </form>
-                    </td>
-                    <td>
-                        <div class="btn-group btn-group-sm">
-                            <a href="{{ entrega.url_post }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary" title="Ver en Instagram">
-                                <i class="bi bi-box-arrow-up-right"></i>
-                            </a>
-                            <form method="post" action="{% url 'catalogo:panel_instagram_eliminar' entrega.pk %}" class="d-inline" onsubmit="return confirm('¿Seguro que deseas eliminar este posteo de entregas?');">
-                                {% csrf_token %}
-                                <button type="submit" class="btn btn-outline-danger btn-sm" title="Eliminar posteo">
-                                    <i class="bi bi-trash3"></i>
-                                </button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="5" class="text-center py-4 text-muted">
-                        No hay entregas registradas todavía. Usa el botón "Agregar Post de Instagram" para sumar una con solo pegar el link.
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                        <form method="post" action="{% url 'catalogo:panel_instagram_eliminar' entrega.pk %}" class="d-inline" onsubmit="return confirm('¿Seguro que deseas eliminar este posteo de entregas?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-link p-0 text-decoration-none fw-bold text-danger" style="font-size: 0.76rem;">
+                                Quitar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4 p-4 text-center text-muted bg-white">
+                No hay entregas registradas todavía. Usa el botón "+ Agregar Posteo" para sumar una con solo pegar el link.
+            </div>
+        </div>
+        {% endfor %}
     </div>
 </div>
 

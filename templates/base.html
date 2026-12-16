@@ -18,10 +18,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- Google Fonts (Montserrat + Open Sans + Material Symbols usados) -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400..600,0..1,0&icon_names=all_inclusive,arrow_back,arrow_downward,arrow_forward,calendar_today,call,chat,chevron_left,chevron_right,close,inventory_2,local_gas_station,search,settings,speed,star,support_agent,verified,zoom_in&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400..600,0..1,0&icon_names=admin_panel_settings,all_inclusive,arrow_back,arrow_downward,arrow_forward,calendar_today,call,chat,chat_bubble_outline,chevron_left,chevron_right,close,favorite,inventory_2,local_gas_station,more_horiz,open_in_new,search,send,settings,speed,star,support_agent,verified,zoom_in&display=swap" rel="stylesheet">
 
     <!-- Estilos compilados desde static/scss/main.scss -->
-    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=9">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=10">
     {% block extra_head %}{% endblock %}
 </head>
 <body>
@@ -40,41 +40,32 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <!-- Menú central y accesos derechos -->
+            <!-- Menú central y accesos derechos (Calco Stitch) -->
             <div class="collapse navbar-collapse justify-content-between" id="navbarContent">
                 
-                <!-- Botones de Navegación: Inicio y Catálogo (en una sola línea) -->
-                <div class="d-flex flex-row flex-nowrap align-items-center gap-2 my-2 my-lg-0 ms-lg-3">
-                    <a href="{% url 'catalogo:lista_vehiculos' %}" class="nav-link-santillan text-nowrap">
-                        <i class="bi bi-house-door-fill"></i>
-                        <span>Inicio</span>
-                    </a>
-                    <a href="{% url 'catalogo:lista_vehiculos' %}#catalogo" class="nav-link-santillan text-nowrap">
-                        <i class="bi bi-car-front-fill"></i>
-                        <span>Catálogo</span>
-                    </a>
+                <!-- Botones de Navegación: Inicio, Catálogo, Entregas, Contacto -->
+                <div class="d-flex flex-row flex-wrap align-items-center gap-3 gap-lg-4 my-2 my-lg-0 mx-lg-auto">
+                    <a href="{% url 'catalogo:lista_vehiculos' %}" class="nav-link-stitch text-nowrap">Inicio</a>
+                    <a href="{% url 'catalogo:lista_vehiculos' %}#catalogo" class="nav-link-stitch text-nowrap">Catálogo</a>
+                    <a href="{% url 'catalogo:lista_vehiculos' %}#confianza" class="nav-link-stitch text-nowrap">Entregas</a>
+                    <a href="{% url 'catalogo:lista_vehiculos' %}#contacto-directo" class="nav-link-stitch text-nowrap">Contacto</a>
                 </div>
 
-                <!-- Derecha: Teléfonos de los vendedores y accesos -->
-                <div class="d-flex flex-column flex-lg-row align-items-lg-center my-2 my-lg-0">
-                    <div class="d-flex flex-wrap align-items-center gap-1 me-lg-2">
-                        <span class="small fw-semibold d-none d-lg-inline text-nowrap me-1" style="color: #72c5d6;">
-                            <i class="bi bi-headset me-1" style="color: #e90b0f;"></i> Contacto:
-                        </span>
-                        
-                        <a href="https://wa.me/5492302518898?text=Hola%20Pablo,%20quisiera%20consultar%20sobre%20los%20veh%C3%ADculos%20en%20stock" target="_blank" class="phone-contact-item" title="Contactar a Pablo por WhatsApp (+54 9 2302 51-8898)">
-                            <i class="bi bi-whatsapp"></i>
-                            <span>Pablo</span>
-                        </a>
-                        
-                        <a href="https://wa.me/5492302305833?text=Hola%20Nacho,%20quisiera%20asesoramiento%20por%20un%20auto" target="_blank" class="phone-contact-item ms-1" title="Contactar a Nacho por WhatsApp (+54 9 2302 30-5833)">
-                            <i class="bi bi-whatsapp"></i>
-                            <span>Nacho</span>
-                        </a>
-                    </div>
+                <!-- Derecha: Botones verdes WhatsApp (Pablo y Nacho) + Panel Admin (Stitch) -->
+                <div class="d-flex align-items-center gap-2 my-2 my-lg-0 flex-wrap">
+                    <a href="https://wa.me/5492302518898?text=Hola%20Pablo,%20quisiera%20consultar%20sobre%20los%20veh%C3%ADculos%20en%20stock" target="_blank" class="btn-nav-wa" title="Contactar a Pablo por WhatsApp (+54 9 2302 51-8898)">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">chat</span>
+                        <span>Pablo</span>
+                    </a>
                     
-                    <a href="{% url 'catalogo:panel_dashboard' %}" class="btn-panel-config text-decoration-none ms-lg-2 mt-2 mt-lg-0" title="Panel de Configuración">
-                        <i class="bi bi-gear-fill" style="color: #e90b0f;"></i>
+                    <a href="https://wa.me/5492302305833?text=Hola%20Nacho,%20quisiera%20asesoramiento%20por%20un%20auto" target="_blank" class="btn-nav-wa" title="Contactar a Nacho por WhatsApp (+54 9 2302 30-5833)">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">chat</span>
+                        <span>Nacho</span>
+                    </a>
+
+                    <a href="{% url 'catalogo:panel_dashboard' %}" class="btn-nav-panel" title="Panel de Configuración">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">admin_panel_settings</span>
+                        <span>Panel Admin</span>
                     </a>
                 </div>
             </div>

@@ -1,8 +1,48 @@
 @use 'variables' as *;
 
 // ==========================================================================
-// CONTACTO DIRECTO CON PABLO & FOOTER SANTILLÁN
+// CONTACTO DIRECTO CON PABLO & FOOTER SANTILLÁN (Calco Stitch)
 // ==========================================================================
+.contacto-stitch-banner {
+  background: $santillan-navy;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba($santillan-navy, 0.16);
+}
+
+.contacto-stitch-form-box {
+  background: $surface-card;
+  border-radius: 12px;
+
+  .form-control {
+    border-radius: 8px;
+    border: 1px solid $border-subtle;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.9rem;
+
+    &:focus {
+      border-color: $santillan-navy;
+      box-shadow: 0 0 0 3px rgba($santillan-cyan, 0.35);
+    }
+  }
+}
+
+.btn-stitch-wa {
+  background-color: #15803d;
+  border: none;
+  color: #ffffff;
+  font-family: $font-heading;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 8px;
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    opacity: 0.9;
+    color: #ffffff;
+  }
+}
+
 .contacto-pablo-section {
   background: $surface-card;
   border-top: 1px solid $border-subtle;
