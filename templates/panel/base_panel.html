@@ -85,7 +85,15 @@
 
                     <span class="text-white small d-flex align-items-center gap-1">
                         <i class="bi bi-person-check-fill text-success"></i>
-                        <span>Admin: <strong>{{ request.user.username }}</strong></span>
+                        {% if "pablo" in request.user.username|lower %}
+                            <span>Bienvenido <strong>Pablo</strong></span>
+                        {% elif "nacho" in request.user.username|lower or "ignacio" in request.user.username|lower %}
+                            <span>Bienvenido <strong>Ignacio</strong></span>
+                        {% elif "luci" in request.user.username|lower %}
+                            <span>Bienvenida <strong>Lucía</strong></span>
+                        {% else %}
+                            <span>Bienvenido <strong>{{ request.user.first_name|default:request.user.username }}</strong></span>
+                        {% endif %}
                     </span>
 
                     <a href="{% url 'catalogo:panel_logout' %}" class="btn btn-sm btn-outline-danger ms-lg-2 d-flex align-items-center gap-1">
