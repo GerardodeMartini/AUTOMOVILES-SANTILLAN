@@ -51,25 +51,29 @@ def lista_vehiculos(request):
             q_filtros |= Q(anio=int(busqueda))
         vehiculos = vehiculos.filter(q_filtros)
 
-    # Sección "Autos Destacados": unidades destacadas y disponibles para la portada del catálogo
-    autos_destacados = (
-        Vehiculo.objects.filter(disponible=True, destacado=True)
-        .prefetch_related(
-            Prefetch('imagenes', queryset=VehiculoImagen.objects.order_by('orden', 'id'))
-        )
-    )
-
+    vehiculos_lista = list(vehiculos)
+    total_resultados = len(vehiculos_lista)
     categorias = Vehiculo.Categoria.choices
-    # Contar únicamente los vehículos visibles/disponibles para venta
-    total_disponibles = Vehiculo.objects.filter(disponible=True).count()
-    total_destacados = Vehiculo.objects.filter(disponible=True, destacado=True).count()
-    total_resultados = vehiculos.count()
+
+    if not categoria_seleccionada and not busqueda:
+        autos_destacados = [v for v in vehiculos_lista if v.destacado]
+        total_disponibles = total_resultados
+    else:
+        autos_destacados = list(
+            Vehiculo.objects.filter(disponible=True, destacado=True)
+            .prefetch_related(
+                Prefetch('imagenes', queryset=VehiculoImagen.objects.order_by('orden', 'id'))
+            )
+        )
+        total_disponibles = Vehiculo.objects.filter(disponible=True).count()
+
+    total_destacados = len(autos_destacados)
 
     # Entregas de Instagram activas para la sección 'Confiaron en nosotros' (máximo 9 más recientes)
-    entregas = EntregaInstagram.objects.filter(activo=True).order_by('-creado_el')[:9]
+    entregas = list(EntregaInstagram.objects.filter(activo=True).order_by('-creado_el')[:9])
 
     context = {
-        'vehiculos': vehiculos,
+        'vehiculos': vehiculos_lista,
         'autos_destacados': autos_destacados,
         'entregas': entregas,
         'categorias': categorias,

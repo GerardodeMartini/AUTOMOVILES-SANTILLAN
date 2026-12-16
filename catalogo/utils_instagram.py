@@ -95,13 +95,14 @@ def extraer_datos_post_instagram(post_url):
     with urllib.request.urlopen(req_img, timeout=15) as resp:
         img_bytes = resp.read()
 
-    # Convertir con Pillow a WebP optimizado
+    # Convertir con Pillow a WebP optimizado (máx 720x900 para tarjetas 4:5)
     img_pil = Image.open(io.BytesIO(img_bytes))
     if img_pil.mode in ('RGBA', 'LA') or (img_pil.mode == 'P' and 'transparency' in img_pil.info):
         img_pil = img_pil.convert('RGB')
+    img_pil.thumbnail((720, 900), Image.Resampling.LANCZOS)
 
     output_io = io.BytesIO()
-    img_pil.save(output_io, format='WEBP', quality=88, method=6)
+    img_pil.save(output_io, format='WEBP', quality=80, method=6)
     webp_content = ContentFile(output_io.getvalue(), name=f"{shortcode}.webp")
 
     # 3. Extraer texto y epígrafe

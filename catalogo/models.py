@@ -84,6 +84,11 @@ class Vehiculo(models.Model):
         verbose_name = 'Vehículo'
         verbose_name_plural = 'Vehículos'
         ordering = ['-creado_el']
+        indexes = [
+            models.Index(fields=['disponible', '-creado_el']),
+            models.Index(fields=['disponible', 'destacado']),
+            models.Index(fields=['disponible', 'categoria']),
+        ]
 
     def __str__(self):
         return f"{self.marca} {self.modelo} {self.anio} ({self.categoria})"
