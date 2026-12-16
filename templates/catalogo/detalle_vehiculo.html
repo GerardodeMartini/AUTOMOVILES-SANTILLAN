@@ -181,67 +181,14 @@
         </div>
     </div>
 
-    <!-- Descripción Completa + Ficha Técnica -->
-    <div class="row g-4 align-items-stretch mb-5">
-        <div class="col-lg-7">
-            <div class="bg-white rounded-4 border p-4 shadow-sm h-100">
+    <!-- Descripción Completa -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="bg-white rounded-4 border p-4 shadow-sm">
                 <h2 class="fw-bold h4 mb-3" style="color: #0B1C30;">Descripción de la unidad</h2>
                 <div class="text-secondary lh-lg" style="white-space: pre-line;">
                     {{ vehiculo.descripcion|default:"Unidad seleccionada y verificada, lista para transferir en Quemú Quemú, La Pampa. Consultanos por toma de usados y financiación a medida." }}
                 </div>
-            </div>
-        </div>
-
-        <div class="col-lg-5">
-            <div class="bg-white rounded-4 border p-4 shadow-sm h-100">
-                <h2 class="fw-bold h4 mb-3" style="color: #0B1C30;">Ficha técnica</h2>
-                <dl class="mb-0">
-                    <div class="py-2 border-bottom d-flex justify-content-between align-items-center">
-                        <dt class="text-secondary fw-normal small d-flex align-items-center gap-2 mb-0">
-                            <span class="material-symbols-outlined" style="font-size: 18px; color: #01072c;">calendar_today</span> Año
-                        </dt>
-                        <dd class="fw-semibold text-dark mb-0">{{ vehiculo.anio }}</dd>
-                    </div>
-                    <div class="py-2 border-bottom d-flex justify-content-between align-items-center">
-                        <dt class="text-secondary fw-normal small d-flex align-items-center gap-2 mb-0">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#01072c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="5" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/>
-                                <circle cx="5" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
-                                <path d="M5 7v10M12 7v10M19 7v5H5"/>
-                            </svg> Transmisión
-                        </dt>
-                        <dd class="fw-semibold text-dark mb-0">{{ vehiculo.transmision }}</dd>
-                    </div>
-                    <div class="py-2 border-bottom d-flex justify-content-between align-items-center">
-                        <dt class="text-secondary fw-normal small d-flex align-items-center gap-2 mb-0">
-                            <span class="material-symbols-outlined" style="font-size: 18px; color: #01072c;">local_gas_station</span> Combustible
-                        </dt>
-                        <dd class="fw-semibold text-dark mb-0">{{ vehiculo.combustible }}</dd>
-                    </div>
-                    <div class="py-2 border-bottom d-flex justify-content-between align-items-center">
-                        <dt class="text-secondary fw-normal small d-flex align-items-center gap-2 mb-0">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#01072c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M7 10V7h8v3"></path><path d="M11 7V4"></path><path d="M8 4h6"></path>
-                                <path d="M4 12h3v5H4z"></path><path d="M7 10h9l2 2v5h-3l-2 2H9l-2-2V10z"></path><path d="M18 14h2v3h-2"></path>
-                            </svg> Motor
-                        </dt>
-                        <dd class="fw-semibold text-dark mb-0">{{ vehiculo.motor }}</dd>
-                    </div>
-                    <div class="py-2 border-bottom d-flex justify-content-between align-items-center">
-                        <dt class="text-secondary fw-normal small d-flex align-items-center gap-2 mb-0">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#01072c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="3" y="4" width="3" height="5" rx="1"/><rect x="18" y="4" width="3" height="5" rx="1"/>
-                                <rect x="3" y="15" width="3" height="5" rx="1"/><rect x="18" y="15" width="3" height="5" rx="1"/>
-                                <path d="M6 6.5h12M6 17.5h12M12 6.5v11"/>
-                            </svg> Tracción
-                        </dt>
-                        <dd class="fw-semibold text-dark mb-0">{{ vehiculo.traccion }}</dd>
-                    </div>
-                    <div class="pt-2 d-flex justify-content-between align-items-center">
-                        <dt class="text-secondary fw-normal small mb-0">Categoría</dt>
-                        <dd class="fw-semibold text-dark mb-0">{{ vehiculo.categoria }}</dd>
-                    </div>
-                </dl>
             </div>
         </div>
     </div>
