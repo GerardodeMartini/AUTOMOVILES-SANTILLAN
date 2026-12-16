@@ -93,8 +93,8 @@
                     <span class="section-eyebrow">{{ vehiculo.marca }} · Quemú Quemú</span>
                     <h1 class="fw-bold mb-2" style="color: #0B1C30; font-size: clamp(1.5rem, 2.3vw, 2rem);">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h1>
                     {% if vehiculo.precio %}
-                        <p class="fw-bold mb-0" style="color: #01072c; font-size: clamp(1.85rem, 2.8vw, 2.4rem); font-variant-numeric: tabular-nums;">
-                            $ {{ vehiculo.precio|floatformat:0 }}
+                        <p class="mb-0" style="color: #01072c; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(1.85rem, 2.8vw, 2.4rem); font-variant-numeric: tabular-nums;">
+                            $ {{ vehiculo.precio|floatformat:"0g" }}
                         </p>
                     {% else %}
                         <span class="badge bg-light text-dark border px-3 py-2 fw-semibold">Consultar precio y financiación</span>
@@ -226,7 +226,7 @@
                                     <span class="stitch-card-eyebrow">{{ rel.marca }} · {{ rel.anio }}</span>
                                     <h3 class="stitch-card-title">{{ rel.marca }} {{ rel.modelo }}</h3>
                                     {% if rel.precio %}
-                                        <p class="stitch-card-price">$ {{ rel.precio|floatformat:0 }}</p>
+                                        <p class="stitch-card-price">$ {{ rel.precio|floatformat:"0g" }}</p>
                                     {% endif %}
                                     <p class="stitch-card-specs-line">{{ rel.motor }} · {{ rel.combustible }}</p>
                                 </div>

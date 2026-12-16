@@ -158,7 +158,7 @@
                                             </h3>
                                             {% if vehiculo.precio %}
                                                 <p class="fw-bold mb-0" style="color: #01072c; font-size: 1.75rem; font-variant-numeric: tabular-nums;">
-                                                    $ {{ vehiculo.precio|floatformat:0 }}
+                                                    $ {{ vehiculo.precio|floatformat:"0g" }}
                                                 </p>
                                             {% else %}
                                                 <span class="badge bg-light text-secondary border fw-semibold px-3 py-2 rounded-pill">Consultar precio</span>
@@ -218,7 +218,7 @@
                     <span class="overflow-hidden">
                         <span class="destacado-thumb-title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</span>
                         <span class="destacado-thumb-year">
-                            {{ vehiculo.anio }}{% if vehiculo.precio %} · $ {{ vehiculo.precio|floatformat:0 }}{% endif %}
+                            {{ vehiculo.anio }}{% if vehiculo.precio %} · $ {{ vehiculo.precio|floatformat:"0g" }}{% endif %}
                         </span>
                     </span>
                 </button>
@@ -460,7 +460,7 @@
                             <span class="stitch-card-eyebrow">{{ vehiculo.marca }} · {{ vehiculo.anio }}</span>
                             <h3 class="stitch-card-title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h3>
                             {% if vehiculo.precio %}
-                                <p class="stitch-card-price">$ {{ vehiculo.precio|floatformat:0 }}</p>
+                                <p class="stitch-card-price">$ {{ vehiculo.precio|floatformat:"0g" }}</p>
                             {% else %}
                                 <p class="stitch-card-price text-secondary" style="font-size: 0.98rem;">Consultar precio</p>
                             {% endif %}
