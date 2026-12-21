@@ -187,10 +187,10 @@ def panel_login(request):
 
 
 def panel_logout(request):
-    """Cierra la sesión del administrador y redirige al catálogo."""
+    """Cierra la sesión del administrador y redirige al login del panel."""
     logout(request)
     messages.info(request, "Sesión cerrada correctamente.")
-    return redirect('catalogo:lista_vehiculos')
+    return redirect('catalogo:panel_login')
 
 
 @user_passes_test(es_administrador, login_url='catalogo:panel_login')

@@ -62,11 +62,6 @@
                         <i class="bi bi-whatsapp" style="color: #25d366;"></i>
                         <span>Nacho</span>
                     </a>
-
-                    <a href="{% url 'catalogo:panel_dashboard' %}" class="btn-nav-panel" title="Panel de Configuración">
-                        <span class="material-symbols-outlined" style="font-size: 16px;">admin_panel_settings</span>
-                        <span>Panel Admin</span>
-                    </a>
                 </div>
             </div>
         </div>
@@ -81,16 +76,16 @@
     <!-- FOOTER CON BOTONES INICIO, CATÁLOGO Y CONTACTO -->
     <footer id="contacto" class="pt-3 pb-3">
         <div class="container text-center text-md-start">
-            <div class="row gy-4 align-items-center">
+            <div class="row gy-4 align-items-start">
                 <!-- Columna 1: Logo Redondo centrado -->
-                <div class="col-lg-2 col-md-6 text-center d-flex flex-column align-items-center justify-content-center">
+                <div class="col-lg-2 col-md-6 text-center d-flex flex-column align-items-center justify-content-center align-self-center">
                     <div>
                         <img src="{% static 'img/logo_redondo.png' %}" alt="Logo Automóviles Santillán" class="footer-round-logo">
                     </div>
                 </div>
 
                 <!-- Columna 2: Botones de Inicio, Catálogo, WhatsApp y Redes Sociales -->
-                <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center justify-content-center my-2 my-md-0">
+                <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center align-items-lg-start justify-content-start">
                     <div class="d-flex flex-column align-items-start gap-2" style="width: fit-content; max-width: 100%;">
                         <!-- 1. Navegación: Inicio y Catálogo -->
                         <div class="d-flex flex-wrap align-items-center gap-2">
@@ -128,7 +123,7 @@
                 </div>
 
                 <!-- Columna 3: Horarios de atención -->
-                <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center justify-content-center">
+                <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center justify-content-start">
                     <div class="footer-hours-box">
                         <div class="footer-hours-title">
                             <i class="bi bi-clock-fill" style="color: #72c5d6;"></i>
